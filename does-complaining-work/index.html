@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Does Complaining Work?</title>
 <meta name="description" content="How often a complaint to a federal agency ends with money back, what winning complaints have in common, and where to send yours. Counted from 16.2 million public complaint records.">
 <link rel="canonical" href="https://hueypriest.com/does-complaining-work/">
@@ -181,6 +181,44 @@ a.go{text-decoration:none;display:inline-block}
 .modes a[aria-current="page"]{background:var(--ink);color:var(--paper)}
 .modes a:focus-visible{outline:3px solid var(--fix);outline-offset:2px}
 .nav[hidden]{display:none}
+.need{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.need a,.need button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:92px;padding:14px;font:700 1.02rem/1.2 var(--body);text-align:left;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:10px;text-decoration:none;cursor:pointer}
+.need a:first-child,.need button:first-child{background:var(--ink);color:var(--paper)}
+.need svg{width:26px;height:26px}
+.need a:focus-visible,.need button:focus-visible,.bbar a:focus-visible,.step summary:focus-visible{outline:3px solid var(--fix);outline-offset:2px}
+.step{background:var(--card);border:1.5px solid var(--rule);border-radius:8px}
+.step summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;cursor:pointer;list-style:none}
+.step summary::-webkit-details-marker{display:none}
+.step summary::after{content:"+";margin-left:auto;font:500 1.4rem/1 var(--mono);color:var(--muted)}
+.step details[open] summary::after{content:"\2212"}
+.step .rec-n{font-size:1.5rem;min-width:1.2rem}
+.step-t{font-family:var(--display);font-weight:800;font-size:1.08rem;line-height:1.15}
+.step-b{display:flex;flex-direction:column;gap:6px;padding:0 14px 14px}
+.step-b p{font-size:.95rem}
+.recs:has(.step){gap:6px}
+#doorChips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#doorChips .chip{display:flex;align-items:center;gap:8px;text-align:left;border-radius:10px;padding:10px 12px;line-height:1.2;min-height:56px}
+#doorChips .ico{font-size:1.25rem;flex:none}
+.totop{margin-top:4px}
+.bbar{display:none}
+body:not([data-view="home"]) header .lede,body:not([data-view="home"]) header .kicker{display:none}
+body:not([data-view="home"]) h1{font-size:1.5rem}
+@media (max-width:719px){
+  h1{font-size:clamp(1.9rem,8.500vw,3rem)}
+  main{padding-top:18px;padding-bottom:104px;gap:22px}
+  .modes,nav[data-group="help"]{display:none !important}
+  nav[data-group="evidence"]{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+  nav[data-group="evidence"] a{white-space:nowrap;flex:none}
+  .bbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1.5px solid var(--rule);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+  .bbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font:500 .66rem/1.1 var(--body);color:var(--muted);text-decoration:none;text-align:center}
+  .bbar a[aria-current="page"]{color:var(--ink);font-weight:700}
+  .bbar svg{width:22px;height:22px}
+  .chip,.nav a{min-height:44px;display:inline-flex;align-items:center}
+  .go{min-height:46px}
+  .jump{display:inline-block;padding:8px 0}
+  input,select,textarea{font-size:16px;min-height:44px}
+}
+@media print{.bbar{display:none !important}}
 </style>
 </head>
 <body>
@@ -188,8 +226,7 @@ a.go{text-decoration:none;display:inline-block}
 <header>
   <div class="kicker">Complaint department, scored</div>
   <h1>Does complaining work?</h1>
-  <p class="lede"><strong>About 1 time in 7, for banks and credit cards.</strong> That is how often a complaint to the federal Consumer Financial Protection Bureau has ended with money back since 2023. Your odds depend on the company, where you live and how you write the complaint.</p>
-  <p class="note">Counted from 16.2 million complaints filed with the Bureau since 2023 and 3,811 filed with the Better Business Bureau.</p>
+  <p class="lede"><strong>About 1 time in 7, for banks and credit cards.</strong> That is how often a complaint to the federal consumer bureau ended with money back.</p>
 </header>
 <div class="modes" role="navigation" aria-label="Two pages">
   <a href="#home" data-mode="help">I have a problem</a>
@@ -209,39 +246,44 @@ a.go{text-decoration:none;display:inline-block}
   <a href="#research" data-nav="research">Research and limits</a>
 </nav>
 <div class="view" data-view="home">
+<section aria-labelledby="need-h">
+  <h2 id="need-h">What do you need?</h2>
+  <div class="need">
+    <button type="button" data-jump="build-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg><span>Write my complaint</span></button>
+    <a href="#which-door"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span>Find where to send it</span></a>
+    <a href="#if-it-fails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900"/><path d="M4 4v5h5"/></svg><span>My complaint failed</span></a>
+    <a href="#help-someone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M2 20c0-3.300 2.700-6 6-6s6 2.700 6 6"/><path d="M15 14.500c3.500-.600 7 1.500 7 5.500"/></svg><span>I'm helping someone</span></a>
+  </div>
+</section>
+
 <section aria-labelledby="odds-h">
   <h2 id="odds-h">Six things to do</h2>
+  <p class="note">Tap a step for the numbers behind it.</p>
   <ol class="recs">
-    <li class="rec"><div class="rec-n">1</div><div class="rec-b">
-      <h3>File the complaint</h3>
+    <li class="step"><details><summary><span class="rec-n">1</span><span class="step-t">File the complaint</span></summary><div class="step-b">
       <p>Try the company first, because most offices ask whether you did. Then file with the office that covers your problem. It costs nothing. Online, by phone or by mail, the odds at the Bureau came out about the same.</p>
       <p class="src"><span class="tag t-count">Our count</span> Bank account and credit card complaints closed since 2023, from the Bureau's 16.2 million. <button type="button" class="jump" data-jump="board-h">See the scoreboard</button></p>
-    </div></li>
-    <li class="rec"><div class="rec-n">2</div><div class="rec-b">
-      <h3>State the dollar amount</h3>
+    </div></details></li>
+    <li class="step"><details><summary><span class="rec-n">2</span><span class="step-t">State the dollar amount</span></summary><div class="step-b">
       <p>Stories that named one got money 19% of the time. Stories without one, 7%.</p>
       <p class="src"><span class="tag t-count">Our count</span> 355,240 complaint stories the Bureau published from 2023 to August 2026. <button type="button" class="jump" data-jump="word-h">See the numbers</button></p>
-    </div></li>
-    <li class="rec"><div class="rec-n">3</div><div class="rec-b">
-      <h3>Name the exact problem and what you already tried</h3>
+    </div></details></li>
+    <li class="step"><details><summary><span class="rec-n">3</span><span class="step-t">Name the exact problem and what you already tried</span></summary><div class="step-b">
       <p>A specific fee, refund or broken offer beat expectations at both the Bureau and the Better Business Bureau. So did saying who you had already called, emailed or chatted with.</p>
       <p class="src"><span class="tag t-count">Our count</span> The same 355,240 stories, plus 3,811 Better Business Bureau complaints. <button type="button" class="jump" data-jump="word-h">See the numbers</button></p>
-    </div></li>
-    <li class="rec"><div class="rec-n">4</div><div class="rec-b">
-      <h3>Write it yourself, with detail</h3>
+    </div></details></li>
+    <li class="step"><details><summary><span class="rec-n">4</span><span class="step-t">Write it yourself, with detail</span></summary><div class="step-b">
       <p>Stories under 50 words got money 6% of the time. At 200 words or more it was 17% or higher. About 12,800 complaints built on one Zelle script got nothing, and citing statutes did worse than expected.</p>
       <p class="src"><span class="tag t-count">Our count</span> The same 355,240 stories. <button type="button" class="jump" data-jump="build-h">Build a draft</button></p>
-    </div></li>
-    <li class="rec"><div class="rec-n">5</div><div class="rec-b">
-      <h3>Tricked into sending money? Report it the same day</h3>
+    </div></details></li>
+    <li class="step"><details><summary><span class="rec-n">5</span><span class="step-t">Tricked into sending money? Report it the same day</span></summary><div class="step-b">
       <p>The FBI froze 61% of the domestic transfers it was asked to stop in 2025. Once the money is gone, complaining rarely brings it back. 6% of scam complaints to the Bureau ended with a refund.</p>
       <p class="src"><span class="tag t-agency">Agency</span> FBI figures for 2025. <span class="tag t-count">Our count</span> 32,677 scam complaints closed since 2023. <a class="jump" href="#which-door">See who to call</a></p>
-    </div></li>
-    <li class="rec"><div class="rec-n">6</div><div class="rec-b">
-      <h3>Not a bank problem? Ask anyway</h3>
+    </div></details></li>
+    <li class="step"><details><summary><span class="rec-n">6</span><span class="step-t">Not a bank problem? Ask anyway</span></summary><div class="step-b">
       <p>People who called about a suspected medical billing mistake got it corrected 74% of the time. New York's independent reviewers overturned 47% of the health insurance denials brought to them.</p>
       <p class="src"><span class="tag t-study">Study</span> JAMA Health Forum, 2024, and JAMA Internal Medicine, 2026. <button type="button" class="jump" data-jump="lit-h">See the studies</button> <a class="jump" href="#which-door">Find the right office</a></p>
-    </div></li>
+    </div></details></li>
   </ol>
   <button type="button" class="go start" data-jump="build-h">Start your complaint</button>
   <div class="label">Where each one comes from</div>
@@ -320,6 +362,10 @@ a.go{text-decoration:none;display:inline-block}
 </div>
 
 <div class="view" data-view="scoreboard" hidden>
+<section aria-label="Where the numbers come from">
+  <p class="note">Counted from 16.2 million complaints filed with the Consumer Financial Protection Bureau since 2023 and 3,811 filed with the Better Business Bureau. Your odds depend on the company, where you live and how you write the complaint.</p>
+</section>
+
 <section aria-labelledby="hands-h">
   <h2 id="hands-h">What is out of your hands</h2>
   <ul class="tips">
@@ -329,6 +375,7 @@ a.go{text-decoration:none;display:inline-block}
     <li><strong>The year.</strong> Experian gave relief on 19% of complaints in 2024 and on 0.4% in 2025.</li>
   </ul>
   <p class="src"><span class="tag t-count">Our count</span> The Bureau's complaint file since 2023, with household income from the Census Bureau. <button type="button" class="jump" data-jump="board-h">Companies</button> <button type="button" class="jump" data-jump="zip-h">Neighborhoods</button> <button type="button" class="jump" data-jump="watch-h">Years</button></p>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 
 <section aria-labelledby="pick-h">
@@ -337,9 +384,11 @@ a.go{text-decoration:none;display:inline-block}
   <div class="chips" id="companyChips"></div>
   <div class="label">Or pick the kind of gripe, all companies combined</div>
   <div class="chips" id="gripeChips"></div>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 
-<section class="ticket" aria-live="polite" id="ticket"></section>
+<section class="ticket" aria-live="polite" id="ticket">  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
+</section>
 
 <section aria-labelledby="board-h">
   <h2 id="board-h">The scoreboard</h2>
@@ -358,6 +407,7 @@ a.go{text-decoration:none;display:inline-block}
   <div class="label">If your card issuer already turned down a dispute</div>
   <div class="board" id="boardIssuers"></div>
   <p class="note">Complaints filed in 2025 about a problem with a purchase on a credit card statement, by issuer, and the share that ended with money back. Across all issuers it was 27%. These are the 12 issuers with the most such complaints.</p>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 
 <section aria-labelledby="bbb-h">
@@ -367,6 +417,7 @@ a.go{text-decoration:none;display:inline-block}
   <div class="board" id="boardBBB"></div>
   <p class="note">The two scorekeepers barely agree on the order. Bank of America pays most often by the Bureau's count and sits near the bottom here. Cash App almost never reports paying, yet its customers accept its answers about as often as Bank of America's do. Wells Fargo and Navy Federal are the only two that left BBB complaints unanswered, about 1 in 20 each.</p>
   <p class="note">Do not read this as a ranking. Each BBB figure rests on 330 to 470 complaints and can be off by 2 to 4 points. The complaints come from different stretches of time, a few weeks for the busiest profiles and more than two years for others. People who go to the BBB may be the ones a company has already turned down. Synchrony is missing because the BBB has its profile under review, and Discover's complaints are filed under Capital One.</p>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 
 <section aria-labelledby="dep-h">
@@ -375,6 +426,7 @@ a.go{text-decoration:none;display:inline-block}
   <div class="label">Complaints per $1 billion in U.S. deposits</div>
   <div class="board" id="boardDeposits"></div>
   <p class="note">Three of the four largest banks land within one complaint of each other. PayPal, Block and Chime are not banks and Navy Federal is a credit union, so the FDIC has no deposit figure for them. Discover Bank is not in the FDIC's current list of large active banks, so it is left out.</p>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 
 <section aria-labelledby="watch-h">
@@ -385,6 +437,7 @@ a.go{text-decoration:none;display:inline-block}
   <div class="label">Bank account complaints that ended with money back, by year filed</div>
   <div class="board" id="boardBankYears"></div>
   <p class="note">From 2012 through 2019 the rate ran between 20% and 25%. It was 10.6% in 2025, the lowest in the file, and 13% so far in 2026. Volume grew over the same years, and the Bureau renamed the category in 2017, so the years are not fully comparable.</p>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 </div>
 
@@ -411,6 +464,7 @@ a.go{text-decoration:none;display:inline-block}
   <div class="label">Money back, by length of the story</div>
   <div class="board" id="boardLen"></div>
   <p class="note">These are patterns in past complaints. A phrase marks a kind of problem, and we cannot say that adding one changes the outcome. Only people who agreed to publish their story are in the archive.</p>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 </div>
 
@@ -428,6 +482,7 @@ a.go{text-decoration:none;display:inline-block}
     <li>Of 51,394 health insurance denials taken to independent review in New York from 2019 to 2025, 47% were overturned, and the rate rose from 38% to 53% over those years. <a href="https://jamanetwork.com/journals/jamainternalmedicine/article-abstract/2847657">JAMA Internal Medicine, 2026</a>.</li>
   </ul>
   <p class="note"><strong>Help fill a gap.</strong> No survey we know of asks Americans what they did after a company left a problem unresolved. Ours has five questions and collects no names. <a href="https://forms.gle/dSZCxi3ocp9qAMJQ9">Take the survey</a>. Our readers are not a random sample, and the results will say so.</p>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 
 <section class="fine" aria-labelledby="fine-h">
@@ -450,6 +505,7 @@ a.go{text-decoration:none;display:inline-block}
     <li>Deposit figures are for each company's main insured bank, as of June 30, 2026. Complaint counts are for the whole parent company.</li>
   </ul>
   <p class="note">Source: <a href="https://www.consumerfinance.gov/data-research/consumer-complaints/">CFPB Consumer Complaint Database</a>, full file downloaded November 23, 2026, covering complaints received January 1, 2023 onward; the Bureau's <a href="https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/">narratives archive</a> of stories published through August 14, 2026; <a href="https://banks.data.fdic.gov/">FDIC BankFind</a> deposits as of June 30, 2026; and Census Bureau American Community Survey 2020 to 2024 five-year estimates, table B19013.</p>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 
 <section aria-label="Why I built this">
@@ -460,6 +516,7 @@ a.go{text-decoration:none;display:inline-block}
     <p>This page is that thirty minutes, done ahead of time. It also counts something we could only guess at then: how often complaining gets a result, and for whom. If you can do the thirty minutes for someone, <a href="#help-someone">here is how</a>.</p>
     <p class="note">Erik Martin</p>
   </details>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 </div>
 
@@ -486,6 +543,7 @@ a.go{text-decoration:none;display:inline-block}
   <p class="note">Complaints from zip codes where the typical household earns under $40,000 ended with money back 8% of the time. From zip codes above $150,000 it was 18%. Part of that is which banks people use. Holding the company and the product fixed, the poorest zip codes still got money 27% less often than expected, and the richest 15% more often.</p>
   <p class="note">Age runs the other way. Complaints tagged as coming from an older American, 62 or over, got money 19% of the time, against 13% for complaints with no tag. Held to the same companies and products, that is 1.15 times the expected rate. Filers choose that tag themselves, so it covers only people who chose to state their age.</p>
   <p class="note">Older filers also wait longer than they used to. A 2026 study in PNAS Nexus by Sun, He and Kejriwal covered 1.27 million complaints from 2014 to 2022. Older filers started out slightly more likely than everyone else to get an on-time response and ended slightly less likely. Servicemembers trailed in every year.</p>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 
 <section aria-labelledby="state-h">
@@ -496,6 +554,7 @@ a.go{text-decoration:none;display:inline-block}
   <div class="ticket" aria-live="polite" id="stateTicket"></div>
   <div class="label">All 50 states and DC, best odds first</div>
   <div class="board" id="boardStates"></div>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 
 <section aria-labelledby="hood-h">
@@ -518,6 +577,7 @@ a.go{text-decoration:none;display:inline-block}
       </ul>
     </div>
   </div>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 </div>
 <div class="view" data-view="keeps-score" hidden>
@@ -598,6 +658,7 @@ a.go{text-decoration:none;display:inline-block}
     </div></li>
   </ol>
   <p class="note">Checked against each office's own pages and file descriptions on November 29, 2026. The counts for Texas, Connecticut, Washington and New York City come from each portal's column summaries, and we have not yet recounted them from the full files. This list covers the offices we checked. Other states may publish more.</p>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 
 <section aria-labelledby="ask-h">
@@ -626,6 +687,7 @@ I also request a random sample of 500 written provider responses to those compla
 
 I am an individual seeking these records for public interest research, and I ask for a fee waiver. Please tell me before any fees exceed $25.</textarea>
   <div class="inrow"><button class="go" type="button" data-copy="reqFCC">Copy request</button><span class="note" role="status" id="reqFCC-s"></span></div>
+  <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
 </div>
 <div class="view" data-view="help-someone" hidden>
@@ -734,6 +796,13 @@ Signed: ______________________   Date: ____________</textarea>
 </div>
 <p class="note" style="margin-top:28px">A project by <a href="https://hueypriest.com/">Erik Martin</a>.</p>
 </main>
+<nav class="bbar" aria-label="Main">
+  <a href="#home" data-bnav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg><span>Start</span></a>
+  <a href="#which-door" data-bnav="which-door"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span>Where</span></a>
+  <a href="#if-it-fails" data-bnav="if-it-fails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900"/><path d="M4 4v5h5"/></svg><span>If it fails</span></a>
+  <a href="#help-someone" data-bnav="help-someone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M2 20c0-3.300 2.700-6 6-6s6 2.700 6 6"/><path d="M15 14.500c3.500-.600 7 1.500 7 5.500"/></svg><span>Help someone</span></a>
+  <a href="#scoreboard" data-bnav="evidence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>Evidence</span></a>
+</nav>
 
 <script>
 // counts: exp = closed with explanation, mon = monetary relief, fix = non-monetary relief, unt = untimely response, prog = in progress
@@ -1015,6 +1084,8 @@ function showView(){
   const g = EVIDENCE.includes(v) ? "evidence" : "help";
   document.querySelectorAll("[data-group]").forEach(n => { n.hidden = n.dataset.group !== g; });
   document.querySelectorAll("[data-mode]").forEach(a => { if (a.dataset.mode === g) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll("[data-bnav]").forEach(a => { if (a.dataset.bnav === (g === "evidence" ? "evidence" : v)) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  document.body.dataset.view = v;
   if (v === "neighborhood") hoodShow(sharedZip);
   if (h) window.scrollTo(0,0);
 }
@@ -1073,10 +1144,11 @@ const DOORS = [
    steps:["Start at the directory and pick the topic closest to yours.","Phone help is available at 1-844-USAGOV1."],
    expect:"We have not measured outcomes for these offices."}
 ];
+const DOOR_ICON = {bank:"\u{1F3E6}", phone:"\u{1F4F1}", air:"\u2708\uFE0F", scam:"\u26A0\uFE0F", car:"\u{1F697}", buy:"\u{1F6D2}", hins:"\u{1FA7A}", mbill:"\u{1F9FE}", ins:"\u{1F6E1}\uFE0F", else:"\u2753"};
 let curDoor = "bank";
 function renderDoor(){
   const d = DOORS.find(x => x.id === curDoor);
-  document.getElementById("doorChips").innerHTML = DOORS.map(x => `<button type="button" class="chip" data-door="${x.id}" aria-pressed="${x.id === curDoor}">${x.name}</button>`).join("");
+  document.getElementById("doorChips").innerHTML = DOORS.map(x => `<button type="button" class="chip" data-door="${x.id}" aria-pressed="${x.id === curDoor}"><span class="ico" aria-hidden="true">${DOOR_ICON[x.id] || ""}</span><span>${x.name}</span></button>`).join("");
   document.getElementById("doorTicket").innerHTML = `
     <div class="tk-head"><div class="tk-name">${d.who}</div></div>
     <p>${d.covers}</p>
@@ -1161,6 +1233,8 @@ document.addEventListener("click", e => {
   const a = e.target.closest("[data-go]"); if (!a) return;
   const id = a.dataset.go; setTimeout(() => { const t = document.getElementById(id); if (t) t.scrollIntoView({block:"start"}); }, 80);
 });
+
+document.addEventListener("click", e => { if (e.target.closest("[data-top]")) window.scrollTo({top:0, behavior:"smooth"}); });
 </script>
 </body>
 </html>
