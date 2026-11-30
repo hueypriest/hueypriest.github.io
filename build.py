@@ -317,9 +317,15 @@ for n in now:
 now.sort(key=lambda n: n["date"], reverse=True)
 
 
+def now_title(i):   # an optional "url" turns the title into a link
+    if i.get("url"):
+        return f'<a class="textlink" href="{esc(i["url"])}">{esc(i["title"])}</a>'
+    return esc(i["title"])
+
+
 def now_items(entry, indent):
     return (f'{indent}<ul class="now">\n' + "\n".join(
-        f'{indent}  <li class="is-{esc(i.get("theme", "other"))}"><span><b>{esc(i["title"])}</b> {esc(i["text"])}</span></li>'
+        f'{indent}  <li class="is-{esc(i.get("theme", "other"))}"><span><b>{now_title(i)}</b> {esc(i["text"])}</span></li>'
         for i in entry["items"]) + f"\n{indent}</ul>")
 
 
