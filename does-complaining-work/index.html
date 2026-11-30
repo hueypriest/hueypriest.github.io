@@ -260,7 +260,7 @@ body:not([data-view="home"]) h1{font-size:1.5rem}
   <p class="note">Tap a step for the numbers behind it.</p>
   <ol class="recs">
     <li class="step"><details><summary><span class="rec-n">1</span><span class="step-t">File the complaint</span></summary><div class="step-b">
-      <p>Try the company first, because most offices ask whether you did. Then file with the office that covers your problem. It costs nothing. Online, by phone or by mail, the odds at the Bureau came out about the same.</p>
+      <p>Try the company first, because most offices ask whether you did. Then file with the office that covers your problem. It costs nothing. Online, by phone or by mail, the odds at the Bureau came out about the same. In our sample of BBB complaints, the typical company reply took 13 days.</p>
       <p class="src"><span class="tag t-count">Our count</span> Bank account and credit card complaints closed since 2023, from the Bureau's 16.2 million. <button type="button" class="jump" data-jump="board-h">See the scoreboard</button></p>
     </div></details></li>
     <li class="step"><details><summary><span class="rec-n">2</span><span class="step-t">State the dollar amount</span></summary><div class="step-b">
@@ -415,6 +415,11 @@ body:not([data-view="home"]) h1{font-size:1.5rem}
   <div class="bhead"><span></span><span></span><span>BBB resolved</span><span>CFPB money</span></div>
   <div class="board" id="boardBBB"></div>
   <p class="note">The two scorekeepers barely agree on the order. Bank of America pays most often by the Bureau's count and sits near the bottom here. Cash App almost never reports paying, yet its customers accept its answers about as often as Bank of America's do. Wells Fargo and Navy Federal are the only two that left BBB complaints unanswered, about 1 in 20 each.</p>
+  <div class="label">How long they take to answer</div>
+  <p class="note">Days from a BBB complaint to the company's first reply. The first number is the middle case. The second is how long nine of every ten took. Zero means the same day.</p>
+  <div class="bhead"><span></span><span></span><span>Typical</span><span>9 in 10</span></div>
+  <div class="board" id="boardWait"></div>
+  <p class="note">Speed and generosity are different things. Block replies in 2 days and almost never reports paying. When a complaint did end as resolved, it took about as long as that company's usual reply: 1 day at Citibank, 16 at Chase, 47 at PayPal. A reply is not a resolution, the dates are the ones the BBB posted, and the Bureau's own file records no reply date, so this covers the BBB only.</p>
   <p class="note">Do not read this as a ranking. Each BBB figure rests on 330 to 470 complaints and can be off by 2 to 4 points. The complaints come from different stretches of time, a few weeks for the busiest profiles and more than two years for others. People who go to the BBB may be the ones a company has already turned down. Synchrony is missing because the BBB has its profile under review, and Discover's complaints are filed under Capital One.</p>
   <p class="totop"><button type="button" class="jump" data-top>Back to top</button></p>
 </section>
@@ -804,6 +809,7 @@ Signed: ______________________   Date: ____________</textarea>
 </nav>
 
 <script>
+const WAIT = [["Citibank","citi",0,2,374],["Block (Cash App)","block",2,6,367],["Chime","chime",6,14,372],["JPMorgan Chase","chase",13,30,368],["Wells Fargo","wells",13,31,364],["American Express","amex",13.5,28,320],["Capital One","capone",15,39,366],["Bank of America","bofa",22,30,468],["Navy Federal","navy",42,63,343],["PayPal","paypal",48,54,343]];
 // counts: exp = closed with explanation, mon = monetary relief, fix = non-monetary relief, unt = untimely response, prog = in progress
 const COMPANIES = [{"id":"bofa","name":"Bank of America","exp":46420,"mon":16805,"fix":4638,"unt":15,"prog":2484,"top":"checking and savings accounts","cross":{"card":[5005,13863],"bank":[9134,25230],"money":[948,4656]}},{"id":"citi","name":"Citibank","exp":34592,"mon":12504,"fix":18338,"unt":0,"prog":424,"top":"credit cards","cross":{"card":[8260,28254],"bank":[2864,12183],"money":[171,1346]}},{"id":"paypal","name":"PayPal","exp":17394,"mon":4239,"fix":5093,"unt":0,"prog":781,"top":"money transfers and payment apps","cross":{"card":[269,1188],"bank":[590,3587],"money":[3055,20063]}},{"id":"amex","name":"American Express","exp":25656,"mon":5521,"fix":4490,"unt":0,"prog":326,"top":"credit cards","cross":{"card":[2276,15171],"bank":[270,1363]}},{"id":"sync","name":"Synchrony","exp":33623,"mon":4668,"fix":5628,"unt":1,"prog":1726,"top":"credit cards","cross":{"card":[3569,20706],"bank":[54,863]}},{"id":"wells","name":"Wells Fargo","exp":60653,"mon":6157,"fix":8088,"unt":0,"prog":858,"top":"checking and savings accounts","cross":{"card":[1246,8755],"bank":[3997,33501],"money":[297,5128]}},{"id":"chase","name":"JPMorgan Chase","exp":68760,"mon":6110,"fix":7775,"unt":0,"prog":414,"top":"checking and savings accounts","cross":{"card":[2281,19609],"bank":[3058,30531],"money":[236,6201]}},{"id":"chime","name":"Chime","exp":23218,"mon":1652,"fix":737,"unt":0,"prog":1160,"top":"checking and savings accounts","cross":{"card":[124,2130],"bank":[1303,17368],"money":[155,3819]}},{"id":"navy","name":"Navy Federal","exp":28941,"mon":2450,"fix":6062,"unt":0,"prog":1230,"top":"checking and savings accounts","cross":{"card":[327,3451],"bank":[1745,17479],"money":[85,829]}},{"id":"capone","name":"Capital One","exp":83507,"mon":5341,"fix":13403,"unt":0,"prog":899,"top":"credit cards","cross":{"card":[3968,31976],"bank":[504,15705],"money":[56,1071]}},{"id":"disc","name":"Discover","exp":15960,"mon":1023,"fix":5575,"unt":0,"prog":0,"top":"credit reporting","cross":{"card":[555,6783],"bank":[207,1167]}},{"id":"block","name":"Block (Cash App)","exp":68500,"mon":104,"fix":0,"unt":0,"prog":239,"top":"money transfers and payment apps","cross":{"card":[22,1196],"bank":[5,8720],"money":[18,55044]}}];
 const GRIPES = [{"id":"g-card","name":"Credit card","exp":180350,"mon":37931,"fix":51585,"unt":316,"prog":5049},{"id":"g-bank","name":"Checking or savings","exp":214127,"mon":34279,"fix":14839,"unt":249,"prog":4464},{"id":"g-money","name":"Money transfer or payment app","exp":135747,"mon":7401,"fix":5025,"unt":412,"prog":1318},{"id":"g-car","name":"Vehicle loan or lease","exp":62535,"mon":1590,"fix":4404,"unt":320,"prog":1041},{"id":"g-mort","name":"Mortgage","exp":92651,"mon":1879,"fix":2770,"unt":826,"prog":1921},{"id":"g-stud","name":"Student loan","exp":52820,"mon":410,"fix":1702,"unt":8384,"prog":1235},{"id":"g-debt","name":"Debt collection","exp":573708,"mon":1591,"fix":192878,"unt":10235,"prog":6436},{"id":"g-cred","name":"Credit reporting","exp":8071613,"mon":3292,"fix":5633493,"unt":7089,"prog":622961}];
@@ -834,6 +840,8 @@ function renderTicket(){
     `<div class="k"><span class="sw ${cl}"></span>${lab}</div><div class="n">${num(d[k])}</div><div class="p">${pct(d[k]/c)}</div>`).join("");
   let extra = "";
   if (isCo) extra = `Most complaints about ${d.name} since 2023 were about ${d.top}.`;
+  const w = isCo ? WAIT.find(x => x[1] === d.id) : null;
+  if (w) extra += ` At the Better Business Bureau, its first reply usually came ${w[2] < 1 ? "the same day" : "in about " + Math.round(w[2]) + " days"}.`;
   if (d.id === "block") extra += " Block files almost every case as closed with explanation. That may say as much about how it labels cases as about what it pays.";
   if (d.id === "g-cred") extra = "Credit reporting is 89% of all complaints filed since 2023. Money is almost never the remedy; 41% end with a corrected record.";
   if (d.id === "g-stud") extra = "About 1 in 8 student loan complaints got no timely answer at all, the worst of the eight.";
@@ -1021,6 +1029,8 @@ document.getElementById("word-h").parentElement.addEventListener("click", e => {
   document.getElementById("boardBBB").innerHTML = rows.map(b =>
     `<button type="button" class="row b" data-id="${b.id}"><span class="nm">${b.name}</span><span class="tr"><span class="fl any" style="width:${(b.res/b.n/max*100).toFixed(1)}%"></span></span><span class="pc">${pct(b.res/b.n)}</span><span class="pc c">${pct(rate(COMPANIES.find(c => c.id === b.id),"mon"))}</span></button>`).join("");
 })();
+document.getElementById("boardWait").innerHTML = WAIT.map(w =>
+  `<div class="row static b"><span class="nm">${w[0]}</span><span class="tr"><span class="fl any" style="width:${Math.max(1.5, w[2]/48*100).toFixed(1)}%"></span></span><span class="pc">${Math.round(w[2])}</span><span class="pc c">${w[3]}</span></div>`).join("");
 document.getElementById("boardThemes").innerHTML = THEMES.map(t =>
   `<div class="row static t"><span class="nm">${t[0]}</span><span class="pc"${t[1] < 0.85 ? ' style="color:var(--stamp)"' : t[1] > 1.15 ? ' style="color:var(--money)"' : ""}>${t[1].toFixed(1)}x</span><span class="pc"${t[2] < 0.85 ? ' style="color:var(--stamp)"' : t[2] > 1.15 ? ' style="color:var(--money)"' : ""}>${t[2].toFixed(1)}x</span></div>`).join("");
 document.getElementById("boardBureaus").innerHTML = BUREAUS.map(b => `<div class="grp">${b[0]}</div>` + b[1].map(y =>
