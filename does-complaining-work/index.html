@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does Complaining Work?</title>
+<meta name="description" content="How often a complaint to a federal agency ends with money back, what winning complaints have in common, and where to send yours. Counted from 16.2 million public complaint records.">
+<link rel="canonical" href="https://hueypriest.com/does-complaining-work/">
+<meta property="og:title" content="Does Complaining Work?">
+<meta property="og:description" content="About 1 time in 7, for banks and credit cards. What to do, where to send it, and what the records show.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hueypriest.com/does-complaining-work/">
+<meta name="author" content="Erik Martin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a complaint ticket. One column, a ticket card that reprints when you pick, then the scoreboard. */
+:root{
+  --paper:#eef1f4; --card:#ffffff; --ink:#152233; --muted:#5a6878; --rule:#cfd6de;
+  --stamp:#c8102e; --money:#0f7b4f; --fix:#2f6fb5; --talk:#aab4c0; --ghost:#c8102e;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#101820; --card:#18232f; --ink:#e8edf2; --muted:#9aa8b6; --rule:#2c3a49;
+    --stamp:#ff5a6e; --money:#3ecf8e; --fix:#6aa9ec; --talk:#4a5a6b; --ghost:#ff5a6e;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#101820; --card:#18232f; --ink:#e8edf2; --muted:#9aa8b6; --rule:#2c3a49;
+  --stamp:#ff5a6e; --money:#3ecf8e; --fix:#6aa9ec; --talk:#4a5a6b; --ghost:#ff5a6e;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+main{max-width:680px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,9vw,3.6rem);line-height:.98;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0;max-width:62ch}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--stamp)}
+.lede{color:var(--muted);font-size:1.05rem}
+header{display:flex;flex-direction:column;gap:12px}
+section{display:flex;flex-direction:column;gap:14px}
+.label{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{text-decoration:none;display:inline-block;font:500 .92rem var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:focus-visible,.row:focus-visible,.seg button:focus-visible{outline:3px solid var(--fix);outline-offset:2px}
+.ticket{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:20px 18px;display:flex;flex-direction:column;gap:16px;position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);transform:translateY(-50%)}
+.ticket::before{left:-10px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-10px;clip-path:inset(0 50% 0 0)}
+.tk-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1.5px dashed var(--rule);padding-bottom:10px}
+.tk-name{font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1.1}
+.tk-no{font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
+.odds{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 14px}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(3rem,15vw,4.6rem);line-height:.9;color:var(--money);font-variant-numeric:tabular-nums}
+.big.low{color:var(--stamp)}
+.odds-text{font-size:1rem;max-width:26ch;padding-bottom:4px}
+.verdict{align-self:flex-start;font-family:var(--mono);font-weight:600;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--stamp);border:2px solid var(--stamp);border-radius:4px;padding:4px 10px;transform:rotate(-2deg)}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--talk)}
+.bar span{display:block;height:100%}
+.s-mon{background:var(--money)} .s-fix{background:var(--fix)} .s-exp{background:var(--talk)} .s-unt{background:var(--ghost)}
+.legend{display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;font-size:.93rem;align-items:center}
+.legend .k{display:flex;align-items:center;gap:8px}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}
+.legend .n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;color:var(--muted);font-size:.85rem}
+.legend .p{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.note{font-size:.9rem;color:var(--muted)}
+.seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:8px;overflow:hidden;align-self:flex-start}
+.seg button{font:500 .88rem var(--body);background:var(--card);color:var(--ink);border:0;padding:8px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.board{display:flex;flex-direction:column;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,9.5rem) 1fr 3.6rem;gap:10px;align-items:center;background:none;border:0;padding:6px 4px;border-radius:6px;cursor:pointer;color:var(--ink);font:inherit;text-align:left;width:100%}
+.row:hover{background:var(--card)}
+.row .nm{font-size:.92rem;font-weight:500;overflow-wrap:anywhere}
+.row .tr{height:14px;background:var(--rule);border-radius:3px;overflow:hidden}
+.row .fl{display:block;height:100%;background:var(--money);border-radius:3px;min-width:2px}
+.row .fl.any{background:var(--fix)}
+.row .pc{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.88rem;font-weight:600;text-align:right}
+.row[aria-current="true"] .nm{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.row.static{cursor:default}.row.static:hover{background:none}
+select{font:500 1rem var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;max-width:100%;align-self:flex-start}
+select:focus-visible{outline:3px solid var(--fix);outline-offset:2px}
+.facts{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:.93rem}
+.facts .n{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.facts .p{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+input[type=text]{font:500 1.1rem var(--mono);color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;width:11rem;max-width:100%}
+input[type=text]:focus-visible{outline:3px solid var(--fix);outline-offset:2px}
+.inrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.go{font:600 .95rem var(--body);background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:11px 16px;cursor:pointer}
+.go:focus-visible{outline:3px solid var(--fix);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:600px){.two{grid-template-columns:1fr 1fr}}
+.row.w{grid-template-columns:minmax(0,10rem) 1fr 3.6rem}
+.fl.bad{background:var(--stamp)}
+.row.b{grid-template-columns:minmax(0,8.5rem) 1fr 3.1rem 3.1rem}
+.bhead{display:grid;grid-template-columns:minmax(0,8.5rem) 1fr 3.1rem 3.1rem;gap:10px;padding:0 4px;font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:right}
+.bhead.th,.row.t{grid-template-columns:1fr 3.4rem 3.4rem}
+.row.t .nm{font-weight:400}
+.row.b .pc.c{color:var(--muted);font-weight:400}
+.lede strong{color:var(--ink)}
+.tipbox{background:var(--card);border:1.5px solid var(--rule);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.tips{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:10px;font-size:.95rem;max-width:62ch}
+.grp{font-family:var(--display);font-weight:800;font-size:1rem;margin-top:8px}
+.builder{display:flex;flex-direction:column;gap:6px}
+.builder label,.builder legend{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:8px;padding:0}
+.builder input[type=text],.builder select,textarea{font:400 1rem var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:10px 12px;width:100%;max-width:100%}
+.builder input[type=text]{font-family:var(--body)}
+textarea{resize:vertical;line-height:1.5}
+textarea:focus-visible,.builder input:focus-visible{outline:3px solid var(--fix);outline-offset:2px}
+.builder fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 16px}
+.builder fieldset legend{width:100%}
+.builder .ck{font:400 .95rem var(--body);letter-spacing:0;text-transform:none;color:var(--ink);margin:0;display:flex;align-items:center;gap:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#bOut{border-color:var(--ink);font-size:.95rem}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.chk{font:500 .82rem var(--body);border:1.5px solid var(--rule);border-radius:999px;padding:4px 10px;color:var(--muted)}
+.chk.on{border-color:var(--money);color:var(--money)}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.nav a{font:500 .92rem var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:8px 14px;text-decoration:none}
+.nav a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.nav a:focus-visible{outline:3px solid var(--fix);outline-offset:2px}
+.view{display:flex;flex-direction:column;gap:28px}
+.view[hidden]{display:none}
+.steps{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+.fine{border-top:1.5px solid var(--rule);padding-top:18px;gap:10px}
+.fine ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:8px;font-size:.92rem;color:var(--muted);max-width:62ch}
+a{color:var(--fix)}
+@media (prefers-reduced-motion:no-preference){.row .fl,.bar span{transition:width .35s ease}}
+@media (max-width:400px){.row{grid-template-columns:minmax(0,7rem) 1fr 3.3rem}}
+
+h3{font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.15;margin:0;text-wrap:balance}
+.recs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rec{display:grid;grid-template-columns:2.2rem 1fr;gap:12px;background:var(--card);border:1.5px solid var(--rule);border-radius:6px;padding:14px}
+.rec-n{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1;color:var(--stamp)}
+.rec-b{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rec-b p{font-size:.95rem}
+.src{font-size:.82rem !important;color:var(--muted);border-top:1.5px dashed var(--rule);padding-top:8px;margin-top:2px;line-height:1.7}
+.tag{display:inline-block;font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:4px;padding:0 5px;line-height:1.5;white-space:nowrap}
+.t-count{color:var(--money)} .t-agency{color:var(--fix)} .t-study{color:var(--stamp)}
+.srckey{display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:var(--muted)}
+.jump{font:500 .82rem var(--body);color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap;margin-left:4px}
+.jump:focus-visible{outline:3px solid var(--fix);outline-offset:2px}
+a.go{text-decoration:none;display:inline-block}
+.start{align-self:flex-start;font-size:1rem;padding:12px 18px}
+.keep{grid-template-columns:1fr}
+.nob{border-top:0;padding-top:0;margin-top:0}
+.t-none{color:var(--muted)}
+.req{width:100%;font:400 .88rem/1.5 var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:6px;padding:12px;resize:vertical}
+.why summary{font:600 .95rem var(--body);cursor:pointer;color:var(--ink)}
+.why[open] summary{margin-bottom:10px}
+.why p{font-size:.95rem;margin-bottom:10px}
+.sheet{background:#fff;color:#111;border:1.5px solid var(--ink);border-radius:6px;padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.sheet-k{font:600 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#b00020}
+.sheet-h{font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.05}
+.sheet-sub{font:600 .8rem var(--mono);letter-spacing:.06em;text-transform:uppercase;border-top:1.5px solid #111;padding-top:8px;margin-top:4px}
+.sheet-l{font-size:1rem;max-width:none}
+.sheet ol{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:5px;font-size:1rem}
+.sheet table{border-collapse:collapse;width:100%;font-size:.95rem}
+.sheet td{border-top:1px solid #bbb;padding:6px 6px 6px 0;vertical-align:top}
+.sheet td:last-child{font-family:var(--mono);font-size:.85rem;font-weight:600}
+.sheet-f{font-size:.75rem;color:#555;max-width:none}
+@media print{
+  body{background:#fff}
+  header,nav,.view:not([data-view="help-someone"]),[data-view="help-someone"]>section:first-child,#sheet-h,#sheet-h~.note,#sheet-h~.inrow{display:none !important}
+  main{padding:0;max-width:none}
+  #sheet{border:0;padding:0;gap:14pt}
+  #sheet .sheet-h{font-size:30pt}
+  #sheet ol,#sheet .sheet-l,#sheet table{font-size:14pt}
+  #sheet td:last-child{font-size:12pt}
+  #sheet .sheet-k{font-size:11pt}
+}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modes a{font:700 1rem var(--body);text-align:center;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:12px 8px;text-decoration:none}
+.modes a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.modes a:focus-visible{outline:3px solid var(--fix);outline-offset:2px}
+.nav[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">Complaint department, scored</div>
+  <h1>Does complaining work?</h1>
+  <p class="lede"><strong>About 1 time in 7, for banks and credit cards.</strong> That is how often a complaint to the federal Consumer Financial Protection Bureau has ended with money back since 2023. Your odds depend on the company, where you live and how you write the complaint.</p>
+  <p class="note">Counted from 16.2 million complaints filed with the Bureau since 2023 and 3,811 filed with the Better Business Bureau.</p>
+</header>
+<div class="modes" role="navigation" aria-label="Two pages">
+  <a href="#home" data-mode="help">I have a problem</a>
+  <a href="#scoreboard" data-mode="evidence">The evidence</a>
+</div>
+<nav class="nav" aria-label="Help sections" data-group="help">
+  <a href="#home" data-nav="home">Start here</a>
+  <a href="#which-door" data-nav="which-door">Where to complain</a>
+  <a href="#if-it-fails" data-nav="if-it-fails">If it fails</a>
+  <a href="#help-someone" data-nav="help-someone">Help someone</a>
+</nav>
+<nav class="nav" aria-label="Evidence sections" data-group="evidence" hidden>
+  <a href="#scoreboard" data-nav="scoreboard">Scoreboard</a>
+  <a href="#what-wins" data-nav="what-wins">What wins</a>
+  <a href="#neighborhood" data-nav="neighborhood">Your neighborhood</a>
+  <a href="#keeps-score" data-nav="keeps-score">Who keeps score</a>
+  <a href="#research" data-nav="research">Research and limits</a>
+</nav>
+<div class="view" data-view="home">
+<section aria-labelledby="odds-h">
+  <h2 id="odds-h">Six things to do</h2>
+  <ol class="recs">
+    <li class="rec"><div class="rec-n">1</div><div class="rec-b">
+      <h3>File the complaint</h3>
+      <p>Try the company first, because most offices ask whether you did. Then file with the office that covers your problem. It costs nothing. Online, by phone or by mail, the odds at the Bureau came out about the same.</p>
+      <p class="src"><span class="tag t-count">Our count</span> Bank account and credit card complaints closed since 2023, from the Bureau's 16.2 million. <button type="button" class="jump" data-jump="board-h">See the scoreboard</button></p>
+    </div></li>
+    <li class="rec"><div class="rec-n">2</div><div class="rec-b">
+      <h3>State the dollar amount</h3>
+      <p>Stories that named one got money 19% of the time. Stories without one, 7%.</p>
+      <p class="src"><span class="tag t-count">Our count</span> 355,240 complaint stories the Bureau published from 2023 to August 2026. <button type="button" class="jump" data-jump="word-h">See the numbers</button></p>
+    </div></li>
+    <li class="rec"><div class="rec-n">3</div><div class="rec-b">
+      <h3>Name the exact problem and what you already tried</h3>
+      <p>A specific fee, refund or broken offer beat expectations at both the Bureau and the Better Business Bureau. So did saying who you had already called, emailed or chatted with.</p>
+      <p class="src"><span class="tag t-count">Our count</span> The same 355,240 stories, plus 3,811 Better Business Bureau complaints. <button type="button" class="jump" data-jump="word-h">See the numbers</button></p>
+    </div></li>
+    <li class="rec"><div class="rec-n">4</div><div class="rec-b">
+      <h3>Write it yourself, with detail</h3>
+      <p>Stories under 50 words got money 6% of the time. At 200 words or more it was 17% or higher. About 12,800 complaints built on one Zelle script got nothing, and citing statutes did worse than expected.</p>
+      <p class="src"><span class="tag t-count">Our count</span> The same 355,240 stories. <button type="button" class="jump" data-jump="build-h">Build a draft</button></p>
+    </div></li>
+    <li class="rec"><div class="rec-n">5</div><div class="rec-b">
+      <h3>Tricked into sending money? Report it the same day</h3>
+      <p>The FBI froze 61% of the domestic transfers it was asked to stop in 2025. Once the money is gone, complaining rarely brings it back. 6% of scam complaints to the Bureau ended with a refund.</p>
+      <p class="src"><span class="tag t-agency">Agency</span> FBI figures for 2025. <span class="tag t-count">Our count</span> 32,677 scam complaints closed since 2023. <a class="jump" href="#which-door">See who to call</a></p>
+    </div></li>
+    <li class="rec"><div class="rec-n">6</div><div class="rec-b">
+      <h3>Not a bank problem? Ask anyway</h3>
+      <p>People who called about a suspected medical billing mistake got it corrected 74% of the time. New York's independent reviewers overturned 47% of the health insurance denials brought to them.</p>
+      <p class="src"><span class="tag t-study">Study</span> JAMA Health Forum, 2024, and JAMA Internal Medicine, 2026. <button type="button" class="jump" data-jump="lit-h">See the studies</button> <a class="jump" href="#which-door">Find the right office</a></p>
+    </div></li>
+  </ol>
+  <button type="button" class="go start" data-jump="build-h">Start your complaint</button>
+  <div class="label">Where each one comes from</div>
+  <div class="srckey" aria-label="Kinds of source">
+    <span><span class="tag t-count">Our count</span> We tallied the Bureau's public complaint file ourselves.</span>
+    <span><span class="tag t-agency">Agency</span> A government office's own published figure.</span>
+    <span><span class="tag t-study">Study</span> Published research, linked further down.</span>
+  </div>
+  <p class="note">Items 2 to 4 are patterns in past complaints. We cannot say the wording caused the result.</p>
+</section>
+
+<section aria-labelledby="build-h">
+  <h2 id="build-h">Build your complaint</h2>
+  <p class="note">Answer in your own words and get a draft with the parts winning complaints shared. Nothing you type leaves this page or is saved. Leave out account numbers and your Social Security number.</p>
+  <form class="builder" id="builder" autocomplete="off">
+    <label for="bCo">Company</label>
+    <input type="text" id="bCo" placeholder="Name of the bank, card or app">
+    <label for="bKind">Kind of problem</label>
+    <select id="bKind">
+      <option value="">Choose one</option>
+      <option value="fee">A fee I should not have been charged</option>
+      <option value="refund">A refund I am owed</option>
+      <option value="charge">A charge or transfer I did not make</option>
+      <option value="offer">A bonus or offer that was not honored</option>
+      <option value="held">My money is being held or my account was closed</option>
+      <option value="report">A mistake on my credit report</option>
+      <option value="other">Something else</option>
+    </select>
+    <label for="bWhat">What happened, in order</label>
+    <textarea id="bWhat" rows="4" placeholder="Start with the first thing that went wrong. Include dates if you have them."></textarea>
+    <div class="pair">
+      <div><label for="bAmt">Dollar amount</label><input type="text" id="bAmt" inputmode="decimal" placeholder="35.00"></div>
+      <div><label for="bDate">When it happened</label><input type="text" id="bDate" placeholder="October 14, 2026"></div>
+    </div>
+    <fieldset><legend>What you already tried</legend>
+      <label class="ck"><input type="checkbox" id="bCall"> Called</label>
+      <label class="ck"><input type="checkbox" id="bEmail"> Emailed or wrote</label>
+      <label class="ck"><input type="checkbox" id="bChat"> Used the app or chat</label>
+      <label class="ck"><input type="checkbox" id="bVisit"> Went in person</label>
+      <label class="ck"><input type="checkbox" id="bDisp"> Filed a dispute with them</label>
+    </fieldset>
+    <label for="bSaid">What they told you</label>
+    <textarea id="bSaid" rows="2" placeholder="Who you reached, when, and what they said. Add a reference number if you got one."></textarea>
+    <label for="bWant">What you want them to do</label>
+    <input type="text" id="bWant" placeholder="Refund the $35 fee">
+  </form>
+  <div class="label" id="bState">Example draft. Start typing above to replace it.</div>
+  <textarea id="bOut" rows="12" readonly aria-label="Your complaint draft"></textarea>
+  <div class="checks" id="bChecks"></div>
+  <div class="inrow"><button class="go" type="button" id="bCopy">Copy draft</button><span class="note" id="bCopied" role="status"></span></div>
+  <p class="note">When it reads right, paste it into the Bureau's form at <a href="https://www.consumerfinance.gov/complaint/">consumerfinance.gov/complaint</a>. Filing is free. Read it once more first and change anything that does not sound like you.</p>
+</section>
+
+<section aria-labelledby="letters-h">
+  <h2 id="letters-h">Official sample letters</h2>
+  <p class="note">Wording a federal agency already stands behind. Use one of these for a letter to the company, and the builder above for a complaint to the Bureau.</p>
+  <ul class="tips">
+    <li><a href="https://consumer.ftc.gov/articles/sample-customer-complaint-letter">Complaint letter to any business</a> <span class="n">Federal Trade Commission</span></li>
+    <li><a href="https://consumer.ftc.gov/articles/sample-letter-disputing-credit-and-debit-card-charges">Disputing a credit or debit card charge</a> <span class="n">Federal Trade Commission</span></li>
+    <li><a href="https://www.consumerfinance.gov/consumer-tools/credit-reports-and-scores/sample-letters-dispute-credit-report-information/">Disputing an error on your credit report</a>, with one letter for the credit bureau and one for the company that reported it <span class="n">Consumer Financial Protection Bureau</span></li>
+    <li><a href="https://consumer.ftc.gov/articles/sample-complaint-letter-send-your-servicer-qualified-written-request">Questioning your mortgage servicer</a> <span class="n">Federal Trade Commission</span></li>
+    <li><a href="https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-when-a-debt-collector-contacts-me-en-1695/">Replying to a debt collector</a>, a guide <span class="n">Consumer Financial Protection Bureau</span></li>
+  </ul>
+  <p class="note">The Trade Commission suggests sending letters by certified mail and keeping your originals.</p>
+</section>
+
+<section aria-label="Next steps">
+  <div class="label">Then</div>
+  <div class="chips">
+    <a class="chip" href="#which-door">Find where to send it</a>
+    <a class="chip" href="#if-it-fails">If it fails</a>
+    <a class="chip" href="#help-someone">Help someone else file</a>
+    <a class="chip" href="#scoreboard">See the evidence</a>
+  </div>
+</section>
+</div>
+
+<div class="view" data-view="scoreboard" hidden>
+<section aria-labelledby="hands-h">
+  <h2 id="hands-h">What is out of your hands</h2>
+  <ul class="tips">
+    <li><strong>The company.</strong> Bank of America reports paying on 1 complaint in 4. Block reports paying on 1 in 660.</li>
+    <li><strong>The product.</strong> Credit card complaints pay 14% of the time and debt collection complaints 0.2%. Credit report complaints usually end with a corrected record and no money.</li>
+    <li><strong>The neighborhood.</strong> Where the typical household earns under $40,000, complaints got money 8% of the time. Above $150,000 it was 18%.</li>
+    <li><strong>The year.</strong> Experian gave relief on 19% of complaints in 2024 and on 0.4% in 2025.</li>
+  </ul>
+  <p class="src"><span class="tag t-count">Our count</span> The Bureau's complaint file since 2023, with household income from the Census Bureau. <button type="button" class="jump" data-jump="board-h">Companies</button> <button type="button" class="jump" data-jump="zip-h">Neighborhoods</button> <button type="button" class="jump" data-jump="watch-h">Years</button></p>
+</section>
+
+<section aria-labelledby="pick-h">
+  <h2 id="pick-h">Pick who you are mad at</h2>
+  <div class="label">Company</div>
+  <div class="chips" id="companyChips"></div>
+  <div class="label">Or pick the kind of gripe, all companies combined</div>
+  <div class="chips" id="gripeChips"></div>
+</section>
+
+<section class="ticket" aria-live="polite" id="ticket"></section>
+
+<section aria-labelledby="board-h">
+  <h2 id="board-h">The scoreboard</h2>
+  <p class="note">Share of closed complaints that ended the way you choose below. Tap a row to print its ticket.</p>
+  <div class="seg" role="group" aria-label="Scoreboard measure">
+    <button type="button" id="mMoney" aria-pressed="true">Got money back</button>
+    <button type="button" id="mAny" aria-pressed="false">Got any fix</button>
+  </div>
+  <div class="label" id="boardLabel">Companies</div>
+  <div class="board" id="boardCompanies"></div>
+  <p class="note">These rates cover everything closed since 2023, and a company's record can move within that. Navy Federal paid on 22% of checking and savings complaints in 2024, 4% in 2025 and 14% so far in 2026. Across all its complaints, American Express fell from 21% in 2024 to 11% in 2026, and PayPal rose from 11% to 20%.</p>
+  <p class="note"><strong>You will almost always get an answer.</strong> Companies replied by the deadline on 99.3% of 533,676 bank account and credit card complaints. Late replies were most common at Robinhood (6.9%), Block (2.8%), Synchrony (1.9%) and Bank of America (1.4%).</p>
+  <p class="note"><strong>How you file matters little.</strong> Money came back on 13% of complaints filed online, 16% by phone and 15% by mail. Once the company and product are taken into account, online and phone complaints did as well as expected. Mailed complaints did somewhat worse, on only 4,715 cases. Use whichever way is easiest for you.</p>
+  <div class="label">Kinds of gripe</div>
+  <div class="board" id="boardGripes"></div>
+  <div class="label">If your card issuer already turned down a dispute</div>
+  <div class="board" id="boardIssuers"></div>
+  <p class="note">Complaints filed in 2025 about a problem with a purchase on a credit card statement, by issuer, and the share that ended with money back. Across all issuers it was 27%. These are the 12 issuers with the most such complaints.</p>
+</section>
+
+<section aria-labelledby="bbb-h">
+  <h2 id="bbb-h">A second scorekeeper</h2>
+  <p class="note">The Better Business Bureau takes complaints about the same companies and keeps score differently. The company does not label the outcome. A complaint counts as resolved only when the customer accepts the company's answer. This compares 3,811 recent BBB complaints with each company's record at the Bureau.</p>
+  <div class="bhead"><span></span><span></span><span>BBB resolved</span><span>CFPB money</span></div>
+  <div class="board" id="boardBBB"></div>
+  <p class="note">The two scorekeepers barely agree on the order. Bank of America pays most often by the Bureau's count and sits near the bottom here. Cash App almost never reports paying, yet its customers accept its answers about as often as Bank of America's do. Wells Fargo and Navy Federal are the only two that left BBB complaints unanswered, about 1 in 20 each.</p>
+  <p class="note">Do not read this as a ranking. Each BBB figure rests on 330 to 470 complaints and can be off by 2 to 4 points. The complaints come from different stretches of time, a few weeks for the busiest profiles and more than two years for others. People who go to the BBB may be the ones a company has already turned down. Synchrony is missing because the BBB has its profile under review, and Discover's complaints are filed under Capital One.</p>
+</section>
+
+<section aria-labelledby="dep-h">
+  <h2 id="dep-h">Adjusted for size</h2>
+  <p class="note">Bigger banks have more customers and draw more complaints. This divides each bank's checking and savings complaints since 2023 by the deposits it holds. Lower is better.</p>
+  <div class="label">Complaints per $1 billion in U.S. deposits</div>
+  <div class="board" id="boardDeposits"></div>
+  <p class="note">Three of the four largest banks land within one complaint of each other. PayPal, Block and Chime are not banks and Navy Federal is a credit union, so the FDIC has no deposit figure for them. Discover Bank is not in the FDIC's current list of large active banks, so it is left out.</p>
+</section>
+
+<section aria-labelledby="watch-h">
+  <h2 id="watch-h">Who is watching</h2>
+  <p class="note">The three credit bureaus draw more complaints than every other company combined. This is the share each one closed with any relief, usually a corrected report, by the year the complaint was filed.</p>
+  <div class="board" id="boardBureaus"></div>
+  <p class="note">Experian went from 19% to 0.4% in one year, then back to 16%. In March 2026 <a href="https://www.propublica.org/article/credit-report-mistakes-cfpb-experian-transunion">ProPublica reported</a> that the 2025 drops at Experian and TransUnion coincided with cutbacks in the Bureau's enforcement, and that Equifax had signed a consent order with the Bureau in January 2025. A Bureau spokesperson told ProPublica the complaint system was flooded with submissions from bots and third parties. This file shows Equifax and TransUnion falling further in 2026. The 2026 figures run through November 23.</p>
+  <div class="label">Bank account complaints that ended with money back, by year filed</div>
+  <div class="board" id="boardBankYears"></div>
+  <p class="note">From 2012 through 2019 the rate ran between 20% and 25%. It was 10.6% in 2025, the lowest in the file, and 13% so far in 2026. Volume grew over the same years, and the Bureau renamed the category in 2017, so the years are not fully comparable.</p>
+</section>
+</div>
+
+<div class="view" data-view="what-wins" hidden>
+<section aria-labelledby="word-h">
+  <h2 id="word-h">What winning complaints say</h2>
+  <p class="note">The Bureau stopped publishing complaint stories on August 14, 2026. This uses the archive of what was published before then: 355,240 stories about bank accounts, credit cards and payment apps since 2023. Each phrase is compared with what you would expect for the same companies and products, so a phrase does not win only because it shows up in complaints about a generous bank.</p>
+  <div class="label">Try a word or two-word phrase</div>
+  <form class="inrow" id="wordForm"><label class="label" for="wordIn" style="position:absolute;left:-9999px">Word or phrase</label><input type="text" id="wordIn" style="width:14rem" autocomplete="off"><button class="go" type="submit">Look up</button></form>
+  <div class="chips" id="wordChips"></div>
+  <div class="ticket" aria-live="polite" id="wordTicket"><p class="note">Loading phrase data.</p></div>
+  <div class="two">
+    <div><div class="label">Phrases that beat expectations</div><div class="board" id="boardWin"></div></div>
+    <div><div class="label">Phrases that fall short</div><div class="board" id="boardLose"></div></div>
+  </div>
+  <p class="note">Bars show times the expected rate of money back. The winners are concrete: a named fee, a charge, a tracking number. The losers are mostly stock phrases from mass-produced letters. About 12,800 complaints sharing the same stock phrases about Zelle went to its operator, Early Warning Services, and none ended with money back. About 4,700 more used one script against Navy Federal, and 16 did. Complaints that cite statutes also did worse than expected.</p>
+  <div class="label">Does naming the amount matter?</div>
+  <div class="board" id="boardDollar"></div>
+  <p class="note">Of the 355,240 archived stories, 141,236 stated a dollar amount. Holding company and product fixed, stories with an amount got money 1.3 times as often as expected, and stories without one 0.7 times. This cannot tell whether naming the amount helps or whether problems with a clear price are easier to refund.</p>
+  <div class="label">Do the two scorekeepers agree on what wins?</div>
+  <div class="bhead th"><span></span><span>BBB</span><span>CFPB</span></div>
+  <div class="board" id="boardThemes"></div>
+  <p class="note">These four themes were tested in 3,811 BBB stories and in the Bureau's archive. At the BBB a win means the customer accepted the outcome. At the Bureau it means the company reported paying. Both point the same way: a specific money problem and a record of trying to sort it out beat expectations, while legal language and credit report disputes fall short. The BBB sample is small, so its figures can move by a tenth or two.</p>
+  <div class="label">Money back, by length of the story</div>
+  <div class="board" id="boardLen"></div>
+  <p class="note">These are patterns in past complaints. A phrase marks a kind of problem, and we cannot say that adding one changes the outcome. Only people who agreed to publish their story are in the archive.</p>
+</section>
+</div>
+
+<div class="view" data-view="research" hidden>
+<section aria-labelledby="lit-h">
+  <h2 id="lit-h">What other research found</h2>
+  <ul class="tips">
+    <li>Across every product the Bureau covers, Haendler and Heimer find that the product explains far more of who gets money than the company does. Their rates for bank accounts and credit cards are nearly equal, 17.4% and 17.1%, against 2.1% for student loans and 0.7% for debt collection. The scoreboard here stays inside those two products, where the company is most of what is left to vary. <a href="https://haslam.utk.edu/wp-content/uploads/2024/11/Heimer-Paper.pdf">Working paper</a>.</li>
+    <li>Most people with a problem never reach a complaint office. In a 2024 survey for Canada's telecom regulator, 55% of people who took a complaint to their provider said it was resolved. Of the 167 who were left unresolved, 99% did not go on to the independent complaints body, and 63% of those said they had not known it existed. <a href="https://epe.bac-lac.gc.ca/100/200/301/pwgsc-tpsgc/por-ef/crtc/2024/080-23-e/080-23-report.pdf?nodisclaimer=1">Nanos Research for the CRTC, 2024</a>.</li>
+    <li>Poorer areas file broadband complaints about as often as richer ones. From 2020 to 2024, zip codes with a typical household income under $50,000 sent the FCC 15.8 cable, DSL or fiber complaints per 10,000 subscribing households. Zip codes at $100,000 or more sent 14.1. The FCC file records no results, so this says who files and nothing about who wins. <a href="https://opendata.fcc.gov/d/3xyp-aqkj">FCC complaint file</a>, with Census household counts.</li>
+    <li>California's utility commission closed 2,258 telecom complaints in 2025 and returned money 1,141 times. The median return was $151. <a href="https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/news-and-outreach/reports/cab/quarterly-reports/cab-year-in-review-report-2025_final.pdf">Consumer Affairs Branch, 2025 review</a>.</li>
+    <li>Using the Bureau's confidential records, Haendler and Heimer put the average successful complaint at about $1,470, and found filers in richer, more educated areas about 70% more likely to get money. <a href="https://scholar.smu.edu/business_finance_research/274">Working paper, 2025</a>.</li>
+    <li>Shin, Kim and Shin studied more than a million Bureau complaints filed from 2015 to early 2024 and ran experiments. Complaints drafted with AI assistance were more likely to get relief in that period. <a href="https://doi.org/10.1038/s41562-026-02409-4">Nature Human Behaviour, 2026</a>.</li>
+    <li>In a survey of people with a medical bill they disputed or could not afford, 74% of those who called about a suspected mistake got it corrected. Of those who never called, 86% assumed it would make no difference. <a href="https://doi.org/10.1001/jamahealthforum.2024.2744">Duffy, Frasco and Trish, JAMA Health Forum, 2024</a>.</li>
+    <li>Of 51,394 health insurance denials taken to independent review in New York from 2019 to 2025, 47% were overturned, and the rate rose from 38% to 53% over those years. <a href="https://jamanetwork.com/journals/jamainternalmedicine/article-abstract/2847657">JAMA Internal Medicine, 2026</a>.</li>
+  </ul>
+  <p class="note"><strong>Help fill a gap.</strong> No survey we know of asks Americans what they did after a company left a problem unresolved. Ours has five questions and collects no names. <a href="https://forms.gle/dSZCxi3ocp9qAMJQ9">Take the survey</a>. Our readers are not a random sample, and the results will say so.</p>
+</section>
+
+<section class="fine" aria-labelledby="fine-h">
+  <h2 id="fine-h">What these numbers leave out</h2>
+  <ul>
+    <li>Every figure describes people who filed. Nothing here says what happened to people with the same problem who did not.</li>
+    <li>Each rate is a share of closed complaints. Other scorekeepers count differently. California's health review rate is 73% if plans that backed down before a ruling count as wins, and 51% if only reviewer rulings do.</li>
+    <li>Companies label their own outcomes. A company that refunds people but files the case as "closed with explanation" will look stingy here, and the Bureau does not verify the labels.</li>
+    <li>Not every complaint asks for money. Many ask for a corrected record or a reopened account, which counts as a fix without money.</li>
+    <li>Only the deposit chart adjusts for company size. A complaint is one person's account, not a finding of wrongdoing.</li>
+    <li>Single zip code and state figures are not adjusted for which banks people there use. Part of any gap is the local mix of companies.</li>
+    <li>Income is the median household income for the Census zip code area, which matches postal zip codes closely but not exactly. About 85% of bank and card complaints carry a full zip code that matches one.</li>
+    <li>Complaints still in progress are left out of every percentage.</li>
+    <li>The neighborhood page counts every complaint filed from a zip code since 2023, including those still in progress.</li>
+    <li>The complaint builder only arranges what you type. It adds no facts, is not legal advice, and does not file anything for you.</li>
+    <li>The credit bureau chart counts any relief, with or without money, because credit report complaints rarely involve cash.</li>
+    <li>The BBB figures were gathered from public BBB profile pages with a third-party tool, Crawlora, between November 23 and 25, 2026. This page is not affiliated with or endorsed by the BBB.</li>
+    <li>The state figures count checking and savings complaints only. States with a few hundred complaints will swing more from year to year.</li>
+    <li>State differences are not proof that companies treat states differently. The mix of banks, products and problems varies by state too.</li>
+    <li>Deposit figures are for each company's main insured bank, as of June 30, 2026. Complaint counts are for the whole parent company.</li>
+  </ul>
+  <p class="note">Source: <a href="https://www.consumerfinance.gov/data-research/consumer-complaints/">CFPB Consumer Complaint Database</a>, full file downloaded November 23, 2026, covering complaints received January 1, 2023 onward; the Bureau's <a href="https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/">narratives archive</a> of stories published through August 14, 2026; <a href="https://banks.data.fdic.gov/">FDIC BankFind</a> deposits as of June 30, 2026; and Census Bureau American Community Survey 2020 to 2024 five-year estimates, table B19013.</p>
+</section>
+
+<section aria-label="Why I built this">
+  <details class="why">
+    <summary>Why I built this</summary>
+    <p>In 2014, a week after I left Reddit, I started a project called Assholes on Demand. It matched people stuck in customer service fights with volunteers who knew how to push. About 300 people signed up to help. Very few asked for help, because the people who needed it most were not reading tech blogs.</p>
+    <p>The cases we did take almost never needed anyone to be an asshole. They needed about thirty minutes of searching to find the right office, the right deadline or the right words. I could do that. My mom couldn't.</p>
+    <p>This page is that thirty minutes, done ahead of time. It also counts something we could only guess at then: how often complaining gets a result, and for whom. If you can do the thirty minutes for someone, <a href="#help-someone">here is how</a>.</p>
+    <p class="note">Erik Martin</p>
+  </details>
+</section>
+</div>
+
+<div class="view" data-view="which-door" hidden>
+<section aria-labelledby="door-h">
+  <h2 id="door-h">Where to complain</h2>
+  <p class="note">Each office takes only certain kinds of problems. Pick the kind of problem to see who takes it, what they do with it, and what to expect. Try the company first in every case. Most of these offices ask whether you did.</p>
+  <div class="chips" id="doorChips"></div>
+  <div class="ticket" aria-live="polite" id="doorTicket"></div>
+  <p class="note">The deadlines and descriptions come from each agency's own pages, checked November 27, 2026. Rules change, so read the agency's page before you rely on a date.</p>
+</section>
+</div>
+
+<div class="view" data-view="neighborhood" hidden>
+<section aria-labelledby="zip-h">
+  <h2 id="zip-h">The zip code lottery</h2>
+  <p class="note">Type a zip code to see how bank account and credit card complaints from there ended. Most zip codes have too few complaints to judge alone, so the ticket also shows the wider area that shares the first three digits.</p>
+  <form class="inrow" id="zipForm"><label class="label" for="zipIn">Zip code</label><input type="text" id="zipIn" inputmode="numeric" maxlength="5" autocomplete="postal-code"><button class="go" type="submit">Check odds</button></form>
+  <div class="ticket" aria-live="polite" id="zipTicket"><p class="note">Loading zip code data.</p></div>
+  <p class="note"><a href="#neighborhood">See what this zip code complains about, and about whom</a></p>
+  <p class="note" id="zipSpread"></p>
+  <div class="label">Money back, by the neighborhood's household income</div>
+  <div class="board" id="boardInc"></div>
+  <p class="note">Complaints from zip codes where the typical household earns under $40,000 ended with money back 8% of the time. From zip codes above $150,000 it was 18%. Part of that is which banks people use. Holding the company and the product fixed, the poorest zip codes still got money 27% less often than expected, and the richest 15% more often.</p>
+  <p class="note">Age runs the other way. Complaints tagged as coming from an older American, 62 or over, got money 19% of the time, against 13% for complaints with no tag. Held to the same companies and products, that is 1.15 times the expected rate. Filers choose that tag themselves, so it covers only people who chose to state their age.</p>
+  <p class="note">Older filers also wait longer than they used to. A 2026 study in PNAS Nexus by Sun, He and Kejriwal covered 1.27 million complaints from 2014 to 2022. Older filers started out slightly more likely than everyone else to get an on-time response and ended slightly less likely. Servicemembers trailed in every year.</p>
+</section>
+
+<section aria-labelledby="state-h">
+  <h2 id="state-h">The state lottery</h2>
+  <p class="note">This is the share of closed checking and savings complaints that ended with money back, by the state the complaint came from.</p>
+  <label class="label" for="stateSel">Your state</label>
+  <select id="stateSel"></select>
+  <div class="ticket" aria-live="polite" id="stateTicket"></div>
+  <div class="label">All 50 states and DC, best odds first</div>
+  <div class="board" id="boardStates"></div>
+</section>
+
+<section aria-labelledby="hood-h">
+  <h2 id="hood-h">Your neighborhood</h2>
+  <p class="note">Type a zip code to see what people there have complained about to the Consumer Financial Protection Bureau since 2023, which companies come up most, and how often complaints paid. Tenant groups, congregations and credit unions can use it to decide where to put effort.</p>
+  <form class="inrow" id="hoodForm"><label class="label" for="hoodIn">Zip code</label><input type="text" id="hoodIn" inputmode="numeric" maxlength="5" autocomplete="postal-code"><button class="go" type="submit">Show</button></form>
+  <div class="ticket" aria-live="polite" id="hoodTicket"><p class="note">Loading neighborhood data.</p></div>
+  <div id="hoodBody" hidden>
+    <div class="label">What people here complain about</div>
+    <div class="board" id="hoodKinds"></div>
+    <div class="label">Companies named most, leaving out credit reporting and the three credit bureaus</div>
+    <div class="board" id="hoodCos"></div>
+    <p class="note">Company names appear as the Bureau records them. Counts are not adjusted for how many people live here, and a complaint is one person's account, not a finding against the company.</p>
+    <div class="tipbox">
+      <div class="label">Using this with a group</div>
+      <ul class="tips">
+        <li><strong>Start with the company at the top of the second list.</strong> If many neighbors have the same problem with it, each can file separately, in their own words. A high count can also come from an organized letter campaign, so ask neighbors before assuming a shared problem.</li>
+        <li><strong>Bring the builder.</strong> The <a href="#home">complaint builder</a> works on a phone and saves nothing.</li>
+        <li><strong>Send people to the right office.</strong> <a href="#which-door">Where to complain</a> covers problems the Bureau does not take.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+<div class="view" data-view="keeps-score" hidden>
+<section aria-labelledby="keep-h">
+  <h2 id="keep-h">Who keeps score</h2>
+  <p class="note">To know whether complaining works, an office has to record how each complaint ended and publish it. Of the eleven offices below, seven do. Two receive the company's answer and keep it. Two count complaints and record nothing more.</p>
+  <div class="srckey" aria-label="Kinds of record">
+    <span><span class="tag t-count">On the record</span> The public file says how complaints ended.</span>
+    <span><span class="tag t-study">Held back</span> The office receives the company's answer and does not publish it.</span>
+    <span><span class="tag t-none">Counted only</span> The public file counts complaints and stops there.</span>
+  </div>
+  <ol class="recs">
+    <li class="rec keep"><div class="rec-b">
+      <h3>Banks, cards and loans</h3>
+      <p class="src nob"><span class="tag t-count">On the record</span> Consumer Financial Protection Bureau</p>
+      <p>Every complaint, with the company and how it ended. This page is built on it. The Bureau stopped publishing complaint stories in August 2026.</p>
+      <p class="src"><a href="https://www.consumerfinance.gov/data-research/consumer-complaints/">consumerfinance.gov</a></p>
+    </div></li>
+    <li class="rec keep"><div class="rec-b">
+      <h3>Electricity, water and phone in Texas</h3>
+      <p class="src nob"><span class="tag t-count">On the record</span> Public Utility Commission of Texas</p>
+      <p>One row per complaint: company, how it ended, the refund in dollars, the customer's zip code and how the complaint arrived. About 9% of 93,095 records show a refund or credit.</p>
+      <p class="src"><a href="https://data.texas.gov/d/cxnx-7tf4">data.texas.gov</a></p>
+    </div></li>
+    <li class="rec keep"><div class="rec-b">
+      <h3>Insurance in Connecticut</h3>
+      <p class="src nob"><span class="tag t-count">On the record</span> Connecticut Insurance Department</p>
+      <p>Company, how the complaint ended and dollars recovered, on 89,348 rows. The most common endings are the company's position holding and the claim being settled.</p>
+      <p class="src"><a href="https://data.ct.gov/d/t64r-mt64">data.ct.gov</a></p>
+    </div></li>
+    <li class="rec keep"><div class="rec-b">
+      <h3>Health insurance denials in California</h3>
+      <p class="src nob"><span class="tag t-count">On the record</span> Department of Managed Health Care</p>
+      <p>The department reports how each independent review ended. In 2024 reviewers overturned the plan in 1,778 of 3,477 cases, and plans backed down before a ruling in 762 more.</p>
+      <p class="src"><a href="https://dmhc.ca.gov/Portals/0/Docs/DO/2024AR.pdf">2024 annual report</a></p>
+    </div></li>
+    <li class="rec keep"><div class="rec-b">
+      <h3>Stores and services in Washington State</h3>
+      <p class="src nob"><span class="tag t-count">On the record</span> Washington Attorney General</p>
+      <p>Business name and dollars saved on 288,869 complaints. The file says whether a case is closed. It does not say how it ended, so a zero could be a refusal or a fix that cost nothing.</p>
+      <p class="src"><a href="https://data.wa.gov/d/gpri-47xz">data.wa.gov</a></p>
+    </div></li>
+    <li class="rec keep"><div class="rec-b">
+      <h3>Stores and services in New York City</h3>
+      <p class="src nob"><span class="tag t-count">On the record</span> Department of Consumer and Worker Protection</p>
+      <p>Business name, result and refund on 81,625 complaints. A refund is recorded on 2%. A third were referred to another office.</p>
+      <p class="src"><a href="https://data.cityofnewyork.us/d/nre2-6m2s">NYC Open Data</a></p>
+    </div></li>
+    <li class="rec keep"><div class="rec-b">
+      <h3>Airlines in Canada</h3>
+      <p class="src nob"><span class="tag t-count">On the record</span> Canadian Transportation Agency</p>
+      <p>Every decision, with the flight and what the agency ordered. Of 48,878 decisions through September 2026, 53% ordered a refund or compensation. By airline: Air Canada 31%, WestJet 71%, Flair 76%. When the agency found the disruption was within the airline's control, 86% ended with an order to pay. When it was outside the airline's control, 11% did.</p>
+      <p class="src"><a href="https://portail-portal.otc-cta.gc.ca/en/listing-8514-decisions">Agency decisions table</a>. We recounted these from the agency's full file. They show what was ordered, not what was paid.</p>
+    </div></li>
+    <li class="rec keep"><div class="rec-b">
+      <h3>Airlines</h3>
+      <p class="src nob"><span class="tag t-study">Held back</span> U.S. Department of Transportation</p>
+      <p>Airlines must answer each complaint in writing within 60 days and give the Department a copy. The Department publishes a monthly count by airline and by topic. It publishes nothing on how complaints ended. Its inspector general reported in 2025 that the office stopped reviewing every airline answer in spring 2020 and does not check the paperwork behind the refund totals airlines report. The Department disputes part of that.</p>
+      <p class="src"><a href="https://www.transportation.gov/airconsumer/file-consumer-complaint">transportation.gov</a> · <a href="https://www.oig.dot.gov/sites/default/files/library-items/DOT%20Consumer%20Complaints%20Final%20Report_9.17.2025_0.pdf">Inspector general report</a></p>
+    </div></li>
+    <li class="rec keep"><div class="rec-b">
+      <h3>Phone and internet</h3>
+      <p class="src nob"><span class="tag t-study">Held back</span> Federal Communications Commission</p>
+      <p>Providers must answer in writing within 30 days, with a copy to the FCC. The public file lists 3.8 million complaints by date, topic and zip code, with no company name and no result. In 2017 the FCC told a records requester that it does not record how complaints are resolved. The result sits in the providers' letters, and that request pried loose 823 pages of them.</p>
+      <p class="src"><a href="https://opendata.fcc.gov/d/3xyp-aqkj">opendata.fcc.gov</a> · <a href="https://www.nhmc.org/foia-release/">2017 release log</a></p>
+    </div></li>
+    <li class="rec keep"><div class="rec-b">
+      <h3>Car defects</h3>
+      <p class="src nob"><span class="tag t-none">Counted only</span> National Highway Traffic Safety Administration</p>
+      <p>Owner complaints by maker and model, with the owner's description. No field says whether the owner got a repair or a refund.</p>
+      <p class="src"><a href="https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt">File layout</a></p>
+    </div></li>
+    <li class="rec keep"><div class="rec-b">
+      <h3>Scams and bad business practices</h3>
+      <p class="src nob"><span class="tag t-none">Counted only</span> Federal Trade Commission</p>
+      <p>Collects reports and shares them with law enforcement. It does not resolve reports for individuals.</p>
+      <p class="src"><a href="https://reportfraud.ftc.gov/">reportfraud.ftc.gov</a></p>
+    </div></li>
+  </ol>
+  <p class="note">Checked against each office's own pages and file descriptions on November 29, 2026. The counts for Texas, Connecticut, Washington and New York City come from each portal's column summaries, and we have not yet recounted them from the full files. This list covers the offices we checked. Other states may publish more.</p>
+</section>
+
+<section aria-labelledby="ask-h">
+  <h2 id="ask-h">Ask for the missing records</h2>
+  <p class="note"><strong>Filed.</strong> We sent our own requests to both agencies on November 29, 2026. The FCC logged ours as FCC-FOIA-2027-000202 and set a due date of December 29, 2026. The Department of Transportation has not yet acknowledged the other. What comes back will be posted here.</p>
+  <p class="note">Federal law lets anyone request agency records. These two requests ask for the results the agencies already receive, with personal details left out. The FCC has said it does not record results, and the Department's own auditor found it no longer reads every answer. So each request asks for two things: the data the agency does keep, and a sample of 500 company letters, where the results are. Send them through <a href="https://www.foia.gov/">foia.gov</a>, and add your name and contact details. The law gives an agency 20 working days to respond, and many take longer.</p>
+  <div class="label">To the Department of Transportation</div>
+  <textarea class="req" id="reqDOT" rows="13" readonly aria-label="Records request to the Department of Transportation">Under the Freedom of Information Act, I request records from the Office of Aviation Consumer Protection's complaint system for complaints received from August 1, 2025 to the present.
+
+For each complaint, please provide: the case number, the date received, the airline or ticket agent named, the complaint category, the complainant's state and zip code, the date the carrier responded, any field recording how the complaint was closed, and any field recording a refund or other relief.
+
+Please leave out names, addresses and other personal details. I ask for the records in spreadsheet or CSV form. If no field records the result, please say so, and provide the record layout or data dictionary for the system.
+
+I also request a random sample of 500 written responses that airlines uploaded to the system in that period, with personal details removed.
+
+I am an individual seeking these records for public interest research, and I ask for a fee waiver. Please tell me before any fees exceed $25.</textarea>
+  <div class="inrow"><button class="go" type="button" data-copy="reqDOT">Copy request</button><span class="note" role="status" id="reqDOT-s"></span></div>
+  <div class="label">To the Federal Communications Commission</div>
+  <textarea class="req" id="reqFCC" rows="13" readonly aria-label="Records request to the Federal Communications Commission">Under the Freedom of Information Act, I request records from the Consumer and Governmental Affairs Bureau's informal complaint system for complaints served on a provider from January 1, 2023 to the present.
+
+For each complaint, please provide: the ticket ID as it appears in the public Consumer Complaints Data file, the name of the provider the complaint was served on, the date served, the date the provider responded, the ticket status, and any field recording whether the provider satisfied the complaint or declined to.
+
+Please leave out names, addresses, phone numbers and other personal details. I ask for the records in spreadsheet or CSV form. If no field records the result, please say so, and provide the record layout or data dictionary for the system.
+
+I also request a random sample of 500 written provider responses to those complaints, with personal details removed. The Commission released responses of this kind to the National Hispanic Media Coalition in 2017 and 2018.
+
+I am an individual seeking these records for public interest research, and I ask for a fee waiver. Please tell me before any fees exceed $25.</textarea>
+  <div class="inrow"><button class="go" type="button" data-copy="reqFCC">Copy request</button><span class="note" role="status" id="reqFCC-s"></span></div>
+</section>
+</div>
+<div class="view" data-view="help-someone" hidden>
+<section aria-labelledby="help-h">
+  <h2 id="help-h">Be someone's thirty minutes</h2>
+  <p class="lede">You found this page. The person who needs it most probably will not. Think of one person with a bank, card or billing problem they have given up on, and sit down with them once.</p>
+  <p class="src nob"><span class="tag t-study">Study</span> In a 2024 survey of Canadian phone and internet customers, 167 people had a complaint their provider did not resolve. 99% of them never took it to the independent complaints body. Most of those said they had never heard of it. <a href="https://epe.bac-lac.gc.ca/100/200/301/pwgsc-tpsgc/por-ef/crtc/2024/080-23-e/080-23-report.pdf?nodisclaimer=1">Nanos Research for the CRTC</a>. We know of no matching survey in the United States.</p>
+  <div class="inrow"><a class="go start" href="https://forms.gle/dSZCxi3ocp9qAMJQ9">Take our five-question survey</a><span class="note">Anonymous. Under a minute. It asks what you did the last time a company wronged you.</span></div>
+  <ol class="recs">
+    <li class="rec"><div class="rec-n">1</div><div class="rec-b">
+      <h3>Ask them six questions</h3>
+      <p>Which company? What happened, in order? How much money is involved? When? Who have you already called or written, and what did they say? What do you want the company to do?</p>
+      <p class="src nob">Have them bring a statement or bill, any letters or emails, and reference numbers from earlier calls.</p>
+    </div></li>
+    <li class="rec"><div class="rec-n">2</div><div class="rec-b">
+      <h3>Type their answers into the builder</h3>
+      <p>Use their words. The builder puts them in order and checks for the parts that past winning complaints had. Read the draft back to them before you file.</p>
+      <p class="src nob"><a class="jump" href="#home" data-go="build-h">Open the builder</a></p>
+    </div></li>
+    <li class="rec"><div class="rec-n">3</div><div class="rec-b">
+      <h3>File it with them, in their name</h3>
+      <p>The simplest way is to file together, with their name, address and email on the form. Online takes about 10 minutes. By phone it takes about 30, at (855) 411-2372, weekdays 9 a.m. to 6 p.m. Eastern.</p>
+      <p class="src nob">Never ask for their passwords, and leave account numbers and Social Security numbers out of the story.</p>
+    </div></li>
+    <li class="rec"><div class="rec-n">4</div><div class="rec-b">
+      <h3>If you file for them instead</h3>
+      <p>The Bureau allows it. You must say who you are, how you know them, and that you are filing on their behalf. The company answers only the customer or someone they have authorized, and it can ask for signed, written proof. Attach a note like the one below.</p>
+    </div></li>
+    <li class="rec"><div class="rec-n">5</div><div class="rec-b">
+      <h3>Write down the complaint number and the date</h3>
+      <p>Companies generally answer within 15 days. Put a reminder on both your calendars, and check back with them when it comes.</p>
+    </div></li>
+  </ol>
+  <div class="label">Permission note to print and sign</div>
+  <textarea class="req" id="permNote" rows="6" readonly aria-label="Permission note">I, [their full name], give [your full name], my [son, daughter, neighbor, friend], permission to file a complaint about [company] on my behalf and to discuss it with the company and the Consumer Financial Protection Bureau.
+
+Signed: ______________________   Date: ____________</textarea>
+  <div class="inrow"><button class="go" type="button" data-copy="permNote">Copy note</button><span class="note" role="status" id="permNote-s"></span></div>
+  <p class="note">The filing rules come from the Bureau's complaint page, checked November 29, 2026. The note is a plain template and not legal advice. A company may ask for its own form.</p>
+</section>
+
+<section aria-labelledby="sheet-h">
+  <h2 id="sheet-h">A sheet for the wall</h2>
+  <p class="note">One page for a library, laundromat, senior center, break room or church hall board. Many of the people this could help will see paper before they see a link.</p>
+  <div class="inrow"><button class="go" type="button" id="printBtn">Print the sheet</button><span class="note">If nothing happens, use your browser's print command while this tab is showing.</span></div>
+  <div class="sheet" id="sheet">
+    <div class="sheet-k">Free. No lawyer needed.</div>
+    <div class="sheet-h">A problem with your bank, a bill or a company?</div>
+    <p class="sheet-l">You can complain to a government office for free. For banks and credit cards, about 1 complaint in 7 ends with money back.</p>
+    <div class="sheet-sub">Before you complain</div>
+    <ol>
+      <li>Call or write the company first. Keep the date and the name of who you spoke to.</li>
+      <li>Write down the exact dollar amount.</li>
+      <li>Say exactly what went wrong: which fee, which charge, which promise.</li>
+      <li>Say what you already tried and what they told you.</li>
+      <li>Use your own words. Give the details.</li>
+      <li>Tricked into sending money? Call your bank and report it at ic3.gov the same day.</li>
+    </ol>
+    <div class="sheet-sub">Where to complain</div>
+    <table>
+      <tr><td>Bank, credit card, loan, credit report</td><td>(855) 411-2372<br>consumerfinance.gov/complaint</td></tr>
+      <tr><td>Phone, internet, cable</td><td>fcc.gov/complaints</td></tr>
+      <tr><td>Airline</td><td>transportation.gov/airconsumer</td></tr>
+      <tr><td>Scam or fraud</td><td>reportfraud.ftc.gov</td></tr>
+      <tr><td>Anything else</td><td>1-844-USAGOV1<br>usa.gov/consumer-complaints</td></tr>
+    </table>
+    <p class="sheet-l">Not sure how? Ask someone you trust to sit with you and help you fill it out. It takes about half an hour.</p>
+    <p class="sheet-f">Step-by-step help: hueypriest.com/does-complaining-work. Figures from the Consumer Financial Protection Bureau's public complaint records, 2023 to 2026.</p>
+  </div>
+</section>
+</div>
+<div class="view" data-view="if-it-fails" hidden>
+<section aria-labelledby="fail-h">
+  <h2 id="fail-h">If your complaint fails</h2>
+  <p class="lede">Most complaints end with an explanation and no money. A no from the company closes that complaint. You have other options.</p>
+  <p class="note">The Bureau generally does not take a second complaint about the same problem, so these are different routes and not a second try.</p>
+  <ol class="recs">
+    <li class="rec"><div class="rec-n">1</div><div class="rec-b">
+      <h3>Paid by credit card? Dispute the charge</h3>
+      <p>This is separate from a complaint, and it goes to your card company. Write within 60 days of the first statement that shows the charge. Send it to the address for billing disputes, which is often different from the payment address.</p><p>In 2024, cardholders disputed $9.8 billion in charges and got $5.9 billion back. On ordinary credit cards, 66% of disputed dollars came back. On store cards it was 23%. The most common dispute was a subscription or membership that kept charging after it was cancelled.</p><p>Credit cards have stronger legal protection than debit cards.</p>
+      <p class="src"><span class="tag t-agency">Agency</span> <a href="https://consumer.ftc.gov/articles/sample-letter-disputing-credit-and-debit-card-charges">Trade Commission sample letter</a> · <a href="https://files.consumerfinance.gov/f/documents/cfpb_consumer-credit-card-market-report_2025-12.pdf">Bureau card market report, December 2025</a>. The percentages are shares of dollars, not of disputes.</p>
+    </div></li>
+    <li class="rec"><div class="rec-n">2</div><div class="rec-b">
+      <h3>Medical bill? Ask for the financial assistance policy</h3>
+      <p>Nonprofit hospitals must have a written policy for free or reduced care, often called charity care. Other hospitals may have one, so ask anywhere.</p><p>Ask for the policy and the application. Send proof of income, such as last year's tax form or a pay stub. Ask what happens to the bill while you wait. If a collector has the bill, tell them you have applied and ask them to pause.</p><p>You can apply even if the bill is in collections or you have been sued.</p>
+      <p class="src"><span class="tag t-agency">Agency</span> <a href="https://www.consumerfinance.gov/ask-cfpb/is-there-financial-help-for-my-medical-bills-en-2124/">Consumer Financial Protection Bureau</a></p>
+    </div></li>
+    <li class="rec"><div class="rec-n">3</div><div class="rec-b">
+      <h3>Take it to your state</h3>
+      <p>Your state attorney general or consumer protection office takes complaints about most businesses, and some will contact the company for you. A different federal office may also cover your problem.</p>
+      <p class="src"><span class="tag t-agency">Agency</span> <a href="https://www.usa.gov/state-consumer">Find your state office</a> · <a class="jump" href="#which-door">Where to complain</a></p>
+    </div></li>
+    <li class="rec"><div class="rec-n">4</div><div class="rec-b">
+      <h3>Check your contract for an arbitration clause</h3>
+      <p>Some companies require you to settle disputes through a private arbitrator and give up your right to go to court. Search your agreement for the word "arbitration" before you plan a lawsuit.</p><p>Two details from the Bureau's 2015 study of these clauses are worth looking for. Some let you opt out if you say so within a set time. And most still allowed small claims court.</p>
+      <p class="src"><span class="tag t-agency">Agency</span> <a href="https://consumer.ftc.gov/articles/solving-problems-business-returns-refunds-and-other-resolutions">Trade Commission</a> · <a href="https://files.consumerfinance.gov/f/201503_cfpb_arbitration-study-report-to-congress-2015.pdf">Bureau arbitration study, 2015</a></p>
+    </div></li>
+    <li class="rec"><div class="rec-n">5</div><div class="rec-b">
+      <h3>Small claims court</h3>
+      <p>These courts handle money disputes, usually without a lawyer. Costs are low and the steps are simple. The most you can sue for depends on your state, and some states go as high as $25,000.</p><p>Call the clerk of your local small claims court and ask for the dollar limit, the filing fee and how to file.</p>
+      <p class="src"><span class="tag t-agency">Agency</span> <a href="https://consumer.ftc.gov/articles/solving-problems-business-returns-refunds-and-other-resolutions">Trade Commission</a> · <a href="https://www.ncsc.org/resources-courts/understanding-small-claims-court">Video guide from the National Center for State Courts</a></p>
+    </div></li>
+  </ol>
+  <p class="note">This is general information from the agencies linked above, checked November 29, 2026. It is not legal advice.</p>
+</section>
+</div>
+<p class="note" style="margin-top:28px">A project by <a href="https://hueypriest.com/">Erik Martin</a>.</p>
+</main>
+
+<script>
+// counts: exp = closed with explanation, mon = monetary relief, fix = non-monetary relief, unt = untimely response, prog = in progress
+const COMPANIES = [{"id":"bofa","name":"Bank of America","exp":46420,"mon":16805,"fix":4638,"unt":15,"prog":2484,"top":"checking and savings accounts","cross":{"card":[5005,13863],"bank":[9134,25230],"money":[948,4656]}},{"id":"citi","name":"Citibank","exp":34592,"mon":12504,"fix":18338,"unt":0,"prog":424,"top":"credit cards","cross":{"card":[8260,28254],"bank":[2864,12183],"money":[171,1346]}},{"id":"paypal","name":"PayPal","exp":17394,"mon":4239,"fix":5093,"unt":0,"prog":781,"top":"money transfers and payment apps","cross":{"card":[269,1188],"bank":[590,3587],"money":[3055,20063]}},{"id":"amex","name":"American Express","exp":25656,"mon":5521,"fix":4490,"unt":0,"prog":326,"top":"credit cards","cross":{"card":[2276,15171],"bank":[270,1363]}},{"id":"sync","name":"Synchrony","exp":33623,"mon":4668,"fix":5628,"unt":1,"prog":1726,"top":"credit cards","cross":{"card":[3569,20706],"bank":[54,863]}},{"id":"wells","name":"Wells Fargo","exp":60653,"mon":6157,"fix":8088,"unt":0,"prog":858,"top":"checking and savings accounts","cross":{"card":[1246,8755],"bank":[3997,33501],"money":[297,5128]}},{"id":"chase","name":"JPMorgan Chase","exp":68760,"mon":6110,"fix":7775,"unt":0,"prog":414,"top":"checking and savings accounts","cross":{"card":[2281,19609],"bank":[3058,30531],"money":[236,6201]}},{"id":"chime","name":"Chime","exp":23218,"mon":1652,"fix":737,"unt":0,"prog":1160,"top":"checking and savings accounts","cross":{"card":[124,2130],"bank":[1303,17368],"money":[155,3819]}},{"id":"navy","name":"Navy Federal","exp":28941,"mon":2450,"fix":6062,"unt":0,"prog":1230,"top":"checking and savings accounts","cross":{"card":[327,3451],"bank":[1745,17479],"money":[85,829]}},{"id":"capone","name":"Capital One","exp":83507,"mon":5341,"fix":13403,"unt":0,"prog":899,"top":"credit cards","cross":{"card":[3968,31976],"bank":[504,15705],"money":[56,1071]}},{"id":"disc","name":"Discover","exp":15960,"mon":1023,"fix":5575,"unt":0,"prog":0,"top":"credit reporting","cross":{"card":[555,6783],"bank":[207,1167]}},{"id":"block","name":"Block (Cash App)","exp":68500,"mon":104,"fix":0,"unt":0,"prog":239,"top":"money transfers and payment apps","cross":{"card":[22,1196],"bank":[5,8720],"money":[18,55044]}}];
+const GRIPES = [{"id":"g-card","name":"Credit card","exp":180350,"mon":37931,"fix":51585,"unt":316,"prog":5049},{"id":"g-bank","name":"Checking or savings","exp":214127,"mon":34279,"fix":14839,"unt":249,"prog":4464},{"id":"g-money","name":"Money transfer or payment app","exp":135747,"mon":7401,"fix":5025,"unt":412,"prog":1318},{"id":"g-car","name":"Vehicle loan or lease","exp":62535,"mon":1590,"fix":4404,"unt":320,"prog":1041},{"id":"g-mort","name":"Mortgage","exp":92651,"mon":1879,"fix":2770,"unt":826,"prog":1921},{"id":"g-stud","name":"Student loan","exp":52820,"mon":410,"fix":1702,"unt":8384,"prog":1235},{"id":"g-debt","name":"Debt collection","exp":573708,"mon":1591,"fix":192878,"unt":10235,"prog":6436},{"id":"g-cred","name":"Credit reporting","exp":8071613,"mon":3292,"fix":5633493,"unt":7089,"prog":622961}];
+const ALL = [...COMPANIES, ...GRIPES];
+const closed = d => d.exp + d.mon + d.fix + d.unt;
+const rate = (d, k) => d[k] / closed(d);
+const anyRate = d => (d.mon + d.fix) / closed(d);
+const pct = x => (x > 0 && x*100 < 0.1 ? "<0.1" : x*100 < 1 && x > 0 ? (x*100).toFixed(1) : Math.round(x*100)) + "%";
+const num = n => n.toLocaleString("en-US");
+
+let current = "bofa", measure = "mon";
+
+function verdict(m){
+  if (m >= .15) return "Often pays";
+  if (m >= .05) return "Sometimes pays";
+  if (m >= .01) return "Long shot";
+  return "Explanation only";
+}
+
+function renderTicket(){
+  const d = ALL.find(x => x.id === current);
+  const isCo = COMPANIES.includes(d);
+  const c = closed(d), m = rate(d,"mon");
+  const oneIn = Math.round(c / d.mon);
+  const segs = [["mon","s-mon","Closed with money back"],["fix","s-fix","Fixed without money"],["exp","s-exp","Explanation only"],["unt","s-unt","No timely answer"]];
+  const bar = segs.map(([k,cl]) => `<span class="${cl}" style="width:${(d[k]/c*100).toFixed(2)}%"></span>`).join("");
+  const legend = segs.filter(([k]) => d[k] > 0).map(([k,cl,lab]) =>
+    `<div class="k"><span class="sw ${cl}"></span>${lab}</div><div class="n">${num(d[k])}</div><div class="p">${pct(d[k]/c)}</div>`).join("");
+  let extra = "";
+  if (isCo) extra = `Most complaints about ${d.name} since 2023 were about ${d.top}.`;
+  if (d.id === "block") extra += " Block files almost every case as closed with explanation. That may say as much about how it labels cases as about what it pays.";
+  if (d.id === "g-cred") extra = "Credit reporting is 89% of all complaints filed since 2023. Money is almost never the remedy; 41% end with a corrected record.";
+  if (d.id === "g-stud") extra = "About 1 in 8 student loan complaints got no timely answer at all, the worst of the eight.";
+  if (d.id === "g-debt") extra = "Debt collectors almost never pay, but 1 in 4 complaints ends with a fix, usually a corrected or withdrawn debt.";
+  document.getElementById("ticket").innerHTML = `
+    <div class="tk-head"><div class="tk-name">${d.name}</div><div class="tk-no">${num(c)} closed</div></div>
+    <div class="odds"><div class="big${m < .05 ? " low":""}">1 in ${num(oneIn)}</div>
+      <div class="odds-text">complaints ended with money back (${pct(m)}).</div></div>
+    <div class="verdict">${verdict(m)}</div>
+    <div class="bar" role="img" aria-label="Outcome breakdown for ${d.name}">${bar}</div>
+    <div class="legend">${legend}</div>
+    ${isCo && Object.keys(d.cross).length ? `<div class="label">Money back, by kind of gripe</div><div class="facts">${
+      [["card","Credit card"],["bank","Checking or savings"],["money","Money transfer or payment app"]].filter(([k]) => d.cross[k]).map(([k,l]) =>
+      `<div>${l} <span class="n">(${num(d.cross[k][1])})</span></div><div class="p">${pct(d.cross[k][0]/d.cross[k][1])}</div>`).join("")}</div>` : ""}
+    ${extra ? `<p class="note">${extra}</p>` : ""}`;
+  document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === current));
+  document.querySelectorAll("#boardCompanies .row, #boardGripes .row").forEach(b => b.setAttribute("aria-current", b.dataset.id === current));
+}
+
+function renderBoard(list, elId){
+  const f = measure === "mon" ? d => rate(d,"mon") : anyRate;
+  const sorted = [...list].sort((a,b) => f(b) - f(a));
+  const max = Math.max(...ALL.map(f));
+  document.getElementById(elId).innerHTML = sorted.map(d =>
+    `<button type="button" class="row" data-id="${d.id}"><span class="nm">${d.name}</span>
+     <span class="tr"><span class="fl${measure==="any"?" any":""}" style="width:${(f(d)/max*100).toFixed(1)}%"></span></span>
+     <span class="pc">${pct(f(d))}</span></button>`).join("");
+}
+
+function renderBoards(){
+  renderBoard(COMPANIES,"boardCompanies"); renderBoard(GRIPES,"boardGripes");
+  document.getElementById("mMoney").setAttribute("aria-pressed", measure==="mon");
+  document.getElementById("mAny").setAttribute("aria-pressed", measure==="any");
+  document.querySelectorAll("#boardCompanies .row, #boardGripes .row").forEach(b => b.setAttribute("aria-current", b.dataset.id === current));
+}
+
+function chips(list, elId){
+  document.getElementById(elId).innerHTML = list.map(d =>
+    `<button type="button" class="chip" data-id="${d.id}" aria-pressed="false">${d.name}</button>`).join("");
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-id]");
+  if (b){ current = b.dataset.id; renderTicket();
+    if (b.classList.contains("row")) document.getElementById("ticket").scrollIntoView({behavior:"smooth",block:"center"}); }
+});
+document.getElementById("mMoney").onclick = () => { measure="mon"; renderBoards(); };
+document.getElementById("mAny").onclick = () => { measure="any"; renderBoards(); };
+
+chips([...COMPANIES].sort((a,b)=>a.name.localeCompare(b.name)),"companyChips");
+chips(GRIPES,"gripeChips");
+renderBoards(); renderTicket();
+const STATES = [["AL","Alabama",328,2836,146],["AK","Alaska",38,255,24],["AZ","Arizona",721,4614,349],["AR","Arkansas",157,1286,74],["CA","California",5546,29276,2113],["CO","Colorado",510,3217,245],["CT","Connecticut",488,2346,181],["DE","Delaware",147,916,50],["DC","District of Columbia",178,1147,88],["FL","Florida",3493,20720,1436],["GA","Georgia",1383,11785,689],["HI","Hawaii",73,461,41],["ID","Idaho",94,561,48],["IL","Illinois",1367,8430,693],["IN","Indiana",325,2540,161],["IA","Iowa",116,896,81],["KS","Kansas",109,837,63],["KY","Kentucky",181,1530,123],["LA","Louisiana",202,2598,144],["ME","Maine",53,312,28],["MD","Maryland",861,5313,372],["MA","Massachusetts",840,3431,237],["MI","Michigan",902,5227,359],["MN","Minnesota",368,2295,199],["MS","Mississippi",148,1480,95],["MO","Missouri",330,2408,163],["MT","Montana",50,271,27],["NE","Nebraska",92,608,50],["NV","Nevada",520,3312,204],["NH","New Hampshire",115,427,34],["NJ","New Jersey",1374,7377,526],["NM","New Mexico",111,775,44],["NY","New York",3003,16502,1215],["NC","North Carolina",909,7099,414],["ND","North Dakota",24,177,18],["OH","Ohio",952,5634,428],["OK","Oklahoma",163,1449,68],["OR","Oregon",284,1890,149],["PA","Pennsylvania",1283,7680,574],["RI","Rhode Island",149,494,26],["SC","South Carolina",458,3634,207],["SD","South Dakota",24,246,15],["TN","Tennessee",503,3494,216],["TX","Texas",2828,20377,1215],["UT","Utah",160,1117,59],["VT","Vermont",26,143,15],["VA","Virginia",906,6036,424],["WA","Washington",667,3645,265],["WV","West Virginia",98,604,48],["WI","Wisconsin",234,1676,144],["WY","Wyoming",26,345,12]];
+// checking or savings complaints since 2023, and domestic deposits in $ billions (FDIC, June 30, 2026)
+const DEPOSITS = [{"name":"JPMorgan Chase","c":30629,"dep":2226.79},{"name":"Bank of America","c":26233,"dep":1983.484},{"name":"Wells Fargo","c":33950,"dep":1554.614},{"name":"Citibank","c":12240,"dep":896.647},{"name":"Capital One","c":15802,"dep":512.45},{"name":"American Express","c":1381,"dep":171.555},{"name":"Synchrony","c":897,"dep":85.967}];
+const NATIONAL = 0.130094;
+const stRate = s => s[2] / (s[2] + s[3] + s[4]);
+const ST_SORTED = [...STATES].sort((a,b) => stRate(b) - stRate(a));
+let curState = "CA";
+function renderState(){
+  const s = STATES.find(x => x[0] === curState), r = stRate(s), n = s[2]+s[3]+s[4];
+  const rank = ST_SORTED.indexOf(s) + 1, top = ST_SORTED[0], bot = ST_SORTED[ST_SORTED.length-1];
+  const diff = r / NATIONAL - 1;
+  const cmp = Math.abs(diff) < .03 ? "about the national rate" : pct(Math.abs(diff)) + (diff > 0 ? " better" : " worse") + " than the national rate";
+  document.getElementById("stateTicket").innerHTML = `
+    <div class="tk-head"><div class="tk-name">${s[1]}</div><div class="tk-no">${num(n)} closed</div></div>
+    <div class="odds"><div class="big${r < NATIONAL*0.85 ? " low":""}">1 in ${(1/r).toFixed(1).replace(/\.0$/,"")}</div>
+      <div class="odds-text">checking and savings complaints ended with money back (${pct(r)}).</div></div>
+    <div class="verdict">Rank ${rank} of 51</div>
+    <div class="facts">
+      <div>${s[1]}</div><div class="p">${pct(r)}</div>
+      <div>All states combined</div><div class="p">${pct(NATIONAL)}</div>
+      <div>Best: ${top[1]}</div><div class="p">${pct(stRate(top))}</div>
+      <div>Worst: ${bot[1]}</div><div class="p">${pct(stRate(bot))}</div>
+    </div>
+    <p class="note">That is ${cmp}.${n < 500 ? " Small sample: treat this one loosely." : ""}</p>`;
+  document.getElementById("stateSel").value = curState;
+  document.querySelectorAll("#boardStates .row").forEach(b => b.setAttribute("aria-current", b.dataset.st === curState));
+}
+function renderStatesBoard(){
+  const max = stRate(ST_SORTED[0]);
+  document.getElementById("boardStates").innerHTML = ST_SORTED.map(s =>
+    `<button type="button" class="row" data-st="${s[0]}"><span class="nm">${s[1]}</span>
+     <span class="tr"><span class="fl" style="width:${(stRate(s)/max*100).toFixed(1)}%"></span></span>
+     <span class="pc">${pct(stRate(s))}</span></button>`).join("");
+  document.getElementById("stateSel").innerHTML = STATES.map(s => `<option value="${s[0]}">${s[1]}</option>`).join("");
+}
+function renderDeposits(){
+  const rows = DEPOSITS.map(d => ({...d, v:d.c/d.dep})).sort((a,b) => a.v - b.v);
+  const max = Math.max(...rows.map(r => r.v));
+  document.getElementById("boardDeposits").innerHTML = rows.map(r =>
+    `<div class="row static"><span class="nm">${r.name}</span>
+     <span class="tr"><span class="fl any" style="width:${(r.v/max*100).toFixed(1)}%"></span></span>
+     <span class="pc">${r.v.toFixed(1)}</span></div>`).join("");
+}
+document.getElementById("stateSel").addEventListener("change", e => { curState = e.target.value; renderState(); });
+document.getElementById("boardStates").addEventListener("click", e => {
+  const b = e.target.closest("[data-st]"); if (!b) return;
+  curState = b.dataset.st; renderState();
+  document.getElementById("stateTicket").scrollIntoView({behavior:"smooth",block:"center"});
+});
+renderStatesBoard(); renderState(); renderDeposits();
+const BBB = [{"id":"bofa","name":"Bank of America","n":470,"res":28,"ans":442,"unans":0,"unres":0,"from":"2026-07-20","to":"2026-11-03","cfpb":0.2476},{"id":"chase","name":"JPMorgan Chase","n":383,"res":61,"ans":321,"unans":0,"unres":1,"from":"2023-11-27","to":"2026-06-09","cfpb":0.0739},{"id":"wells","name":"Wells Fargo","n":385,"res":31,"ans":336,"unans":18,"unres":0,"from":"2026-07-31","to":"2026-11-05","cfpb":0.0822},{"id":"capone","name":"Capital One (with Discover)","n":390,"res":49,"ans":341,"unans":0,"unres":0,"from":"2026-04-14","to":"2026-07-09","cfpb":0.0522},{"id":"citi","name":"Citibank","n":390,"res":67,"ans":318,"unans":1,"unres":4,"from":"2024-02-21","to":"2026-04-28","cfpb":0.1911},{"id":"amex","name":"American Express","n":330,"res":35,"ans":289,"unans":3,"unres":3,"from":"2023-11-27","to":"2026-06-17","cfpb":0.1548},{"id":"paypal","name":"PayPal","n":346,"res":42,"ans":304,"unans":0,"unres":0,"from":"2026-09-02","to":"2026-11-02","cfpb":0.1586},{"id":"block","name":"Block (Cash App)","n":367,"res":25,"ans":342,"unans":0,"unres":0,"from":"2026-09-15","to":"2026-11-11","cfpb":0.0015},{"id":"chime","name":"Chime","n":372,"res":18,"ans":354,"unans":0,"unres":0,"from":"2026-09-09","to":"2026-11-10","cfpb":0.0645},{"id":"navy","name":"Navy Federal","n":378,"res":32,"ans":308,"unans":16,"unres":22,"from":"2026-01-11","to":"2026-10-01","cfpb":0.0654}];
+const THEMES = [["Refund, fee or promised offer",1.36,1.39],["Proof of contact: called, emails, chat, screenshots",1.25,1.18],["Legal language",0.47,0.78],["Credit reporting or identity theft",0.44,0.64]];
+const BUREAUS = [["Experian",[[2023,306864,25.0],[2024,754839,18.6],[2025,1388821,0.4],[2026,1528780,15.5]]],["Equifax",[[2023,329181,40.5],[2024,752722,63.6],[2025,1680537,63.4],[2026,1800809,36.9]]],["TransUnion",[[2023,342699,88.3],[2024,790670,87.3],[2025,1601849,64.5],[2026,1982411,39.2]]]];
+const BANKYEARS = [[2018,21207,22.9],[2019,21734,20.1],[2020,24238,16.4],[2021,29556,16.0],[2022,37582,15.9],[2023,49873,14.4],[2024,52821,15.0],[2025,84195,10.6],[2026,76605,13.4]];
+const ISSUERS = [["Bank of America",1623,59.7],["Citibank",2926,45.8],["Goldman Sachs",1219,44.1],["Bread Financial",401,35.7],["American Express",1270,26.5],["Synchrony",1453,24.8],["Capital One",2173,21.6],["Navy Federal",387,20.4],["Wells Fargo",960,20.3],["JPMorgan Chase",1780,16.7],["Barclays",757,11.9],["Discover",1041,10.5]];
+const LENS = [["Under 50 words",50540,2813],["50 to 99",90115,6415],["100 to 199",103092,13484],["200 to 399",80238,13759],["400 or more",31255,5606]];
+const INCOME = [["Under $40,000",10490,883,1207.9],["$40,000 to $59,999",65715,6716,7722.0],["$60,000 to $79,999",122449,15035,15850.7],["$80,000 to $99,999",98594,13415,13471.8],["$100,000 to $149,999",124873,19572,18121.9],["$150,000 or more",30317,5491,4763.9]];
+const USINC = 80734;
+const ZNAT = 0.135360;
+let ZIPS = null, WORDS = null, WMAP = null;
+function renderZip(z){
+  const el = document.getElementById("zipTicket");
+  if (!ZIPS) return;
+  if (/^\d{5}$/.test(z)) sharedZip = z;
+  if (!/^\d{5}$/.test(z)) { el.innerHTML = `<p class="note">Enter a five-digit zip code.</p>`; return; }
+  const a = ZIPS.z5[z], b = ZIPS.z3[z.slice(0,3)];
+  if (!a && !b) { el.innerHTML = `<div class="tk-head"><div class="tk-name">${z}</div></div><p class="note">No bank account or credit card complaints on record from this zip code or its area since 2023.</p>`; return; }
+  const enough = a && a[1] >= 50, lead = enough ? a : b, r = lead ? lead[0]/lead[1] : 0;
+  el.innerHTML = `
+    <div class="tk-head"><div class="tk-name">${z}</div><div class="tk-no">${a ? num(a[1]) : 0} closed here</div></div>
+    <div class="odds"><div class="big${r < ZNAT*0.85 ? " low":""}">${r > 0 ? "1 in " + (1/r).toFixed(1).replace(/\.0$/,"") : "0"}</div>
+      <div class="odds-text">${enough ? "complaints from this zip code" : "complaints from the " + z.slice(0,3) + " area"} ended with money back (${pct(r)}).</div></div>
+    <div class="verdict">${enough ? "Zip code result" : "Area result"}</div>
+    <div class="facts">
+      <div>Zip ${z} <span class="n">(${a ? num(a[0]) + " of " + num(a[1]) : "none on record"})</span></div><div class="p">${a ? pct(a[0]/a[1]) : "n/a"}</div>
+      ${b ? `<div>Area ${z.slice(0,3)} <span class="n">(${num(b[0])} of ${num(b[1])})</span></div><div class="p">${pct(b[0]/b[1])}</div>` : ""}
+      <div>Whole country</div><div class="p">${pct(ZNAT)}</div>
+      ${a && a[2] ? `<div>Typical household income in ${z} <span class="n">(U.S. $${num(USINC)})</span></div><div class="p">$${num(a[2])}</div>` : ""}
+    </div>
+    ${enough ? "" : `<p class="note">Fewer than 50 closed complaints from ${z} itself, so the big number is for the wider area.</p>`}`;
+}
+function wordRow(t, cls){
+  const ratio = t[2]/t[3], w = Math.min(ratio/2.2, 1)*100;
+  return `<button type="button" class="row w" data-w="${t[0]}"><span class="nm">${t[0]}</span>
+    <span class="tr"><span class="fl ${cls}" style="width:${w.toFixed(1)}%"></span></span><span class="pc">${ratio.toFixed(1)}x</span></button>`;
+}
+function pick(list, n){
+  const out = [], used = new Set();
+  for (const t of list){
+    const stems = t[0].split(" ").map(x => x.slice(0,5));
+    if (stems.some(x => used.has(x))) continue;
+    stems.forEach(x => used.add(x)); out.push(t); if (out.length === n) break;
+  }
+  return out;
+}
+function renderWord(q){
+  const el = document.getElementById("wordTicket"); if (!WORDS) return;
+  q = q.toLowerCase().replace(/[^a-z' ]/g," ").trim().replace(/\s+/g," ");
+  const t = WMAP.get(q);
+  if (!q) { el.innerHTML = `<p class="note">Type a word or a two-word phrase.</p>`; return; }
+  if (!t) { el.innerHTML = `<div class="tk-head"><div class="tk-name">${q}</div></div><p class="note">Not enough stories use this exact word or phrase to judge. It needs at least 400, and very common words like "the" are skipped.</p>`; return; }
+  const rate = t[2]/t[1], expd = t[3]/t[1], ratio = t[2]/t[3];
+  el.innerHTML = `
+    <div class="tk-head"><div class="tk-name">${t[0]}</div><div class="tk-no">${num(t[1])} stories</div></div>
+    <div class="odds"><div class="big${ratio < 0.85 ? " low":""}">${ratio.toFixed(1)}x</div>
+      <div class="odds-text">the money-back rate you would expect for the same companies and products.</div></div>
+    <div class="verdict">${ratio >= 1.25 ? "Beats expectations" : ratio <= 0.8 ? "Falls short" : "About as expected"}</div>
+    <div class="facts">
+      <div>Stories with this phrase that got money</div><div class="p">${pct(rate)}</div>
+      <div>Expected for those companies and products</div><div class="p">${pct(expd)}</div>
+      <div>All stories in the archive sample</div><div class="p">${pct(WORDS.base)}</div>
+    </div>`;
+  document.getElementById("wordIn").value = t[0];
+}
+function renderLens(){
+  const max = Math.max(...LENS.map(l => l[2]/l[1]));
+  document.getElementById("boardLen").innerHTML = LENS.map(l =>
+    `<div class="row static w"><span class="nm">${l[0]}</span><span class="tr"><span class="fl" style="width:${(l[2]/l[1]/max*100).toFixed(1)}%"></span></span><span class="pc">${pct(l[2]/l[1])}</span></div>`).join("");
+}
+document.getElementById("zipForm").addEventListener("submit", e => { e.preventDefault(); renderZip(document.getElementById("zipIn").value.trim()); });
+document.getElementById("wordForm").addEventListener("submit", e => { e.preventDefault(); renderWord(document.getElementById("wordIn").value); });
+document.getElementById("word-h").parentElement.addEventListener("click", e => {
+  const b = e.target.closest("[data-w]"); if (!b) return; renderWord(b.dataset.w);
+  if (b.classList.contains("row")) document.getElementById("wordTicket").scrollIntoView({behavior:"smooth",block:"center"});
+});
+(function(){
+  const max = Math.max(...INCOME.map(b => b[2]/b[1]));
+  document.getElementById("boardInc").innerHTML = INCOME.map(b =>
+    `<div class="row static w"><span class="nm">${b[0]}</span><span class="tr"><span class="fl" style="width:${(b[2]/b[1]/max*100).toFixed(1)}%"></span></span><span class="pc">${pct(b[2]/b[1])}</span></div>`).join("");
+})();
+(function(){
+  const rows = [...BBB].sort((a,b) => b.res/b.n - a.res/a.n), max = rows[0].res/rows[0].n;
+  document.getElementById("boardBBB").innerHTML = rows.map(b =>
+    `<button type="button" class="row b" data-id="${b.id}"><span class="nm">${b.name}</span><span class="tr"><span class="fl any" style="width:${(b.res/b.n/max*100).toFixed(1)}%"></span></span><span class="pc">${pct(b.res/b.n)}</span><span class="pc c">${pct(rate(COMPANIES.find(c => c.id === b.id),"mon"))}</span></button>`).join("");
+})();
+document.getElementById("boardThemes").innerHTML = THEMES.map(t =>
+  `<div class="row static t"><span class="nm">${t[0]}</span><span class="pc"${t[1] < 0.85 ? ' style="color:var(--stamp)"' : t[1] > 1.15 ? ' style="color:var(--money)"' : ""}>${t[1].toFixed(1)}x</span><span class="pc"${t[2] < 0.85 ? ' style="color:var(--stamp)"' : t[2] > 1.15 ? ' style="color:var(--money)"' : ""}>${t[2].toFixed(1)}x</span></div>`).join("");
+document.getElementById("boardBureaus").innerHTML = BUREAUS.map(b => `<div class="grp">${b[0]}</div>` + b[1].map(y =>
+  `<div class="row static w"><span class="nm">${y[0]}${y[0] === 2026 ? " so far" : ""} <span class="n" style="font-family:var(--mono);font-size:.78rem;color:var(--muted)">${num(y[1])}</span></span><span class="tr"><span class="fl ${y[2] < 5 ? "bad" : "any"}" style="width:${Math.max(y[2],0.6).toFixed(1)}%"></span></span><span class="pc">${y[2] < 1 ? y[2].toFixed(1) : Math.round(y[2])}%</span></div>`).join("")).join("");
+document.getElementById("boardDollar").innerHTML = [["Story states a dollar amount",0.194],["No dollar amount",0.069]].map(r =>
+  `<div class="row static w"><span class="nm">${r[0]}</span><span class="tr"><span class="fl" style="width:${(r[1]/0.194*100).toFixed(1)}%"></span></span><span class="pc">${pct(r[1])}</span></div>`).join("");
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const ids = ["bCo","bKind","bWhat","bAmt","bDate","bCall","bEmail","bChat","bVisit","bDisp","bSaid","bWant"];
+  const EX = {bCo:"First Example Bank", bKind:"fee", bWhat:"I was charged an overdraft fee even though my paycheck was deposited the same morning. The deposit shows on my statement before the purchase that triggered the fee.", bAmt:"35.00", bDate:"October 14, 2026", bCall:true, bEmail:false, bChat:true, bVisit:false, bDisp:false, bSaid:"On October 16 a phone representative said the fee was valid and could not be removed. I was not given a reference number.", bWant:"Refund the $35 overdraft fee"};
+  const KIND = {fee:"a fee I should not have been charged", refund:"a refund I am owed", charge:"a charge or transfer I did not make", offer:"a bonus or offer that was not honored", held:"money being held or an account that was closed", report:"a mistake on my credit report", other:""};
+  const read = () => Object.fromEntries(ids.map(i => [i, $(i).type === "checkbox" ? $(i).checked : $(i).value.trim()]));
+  const end = t => t && !/[.!?]$/.test(t) ? t + "." : t;
+  function draft(v){
+    const co = v.bCo || "the company", parts = [];
+    parts.push("I am filing this complaint about " + co + (KIND[v.bKind] ? ". It is about " + KIND[v.bKind] : "") + ".");
+    let p2 = [];
+    if (v.bDate) p2.push("This happened on " + v.bDate.replace(/[.]$/,"") + ".");
+    if (v.bWhat) p2.push(end(v.bWhat));
+    const amt = v.bAmt.replace(/[^0-9.,]/g,"");
+    if (amt) p2.push("The amount involved is $" + amt + ".");
+    if (p2.length) parts.push(p2.join(" "));
+    const tried = [[v.bCall,"called"],[v.bEmail,"wrote to them"],[v.bChat,"used their app or chat"],[v.bVisit,"went in person"],[v.bDisp,"filed a dispute with them"]].filter(t => t[0]).map(t => t[1]);
+    let p3 = [];
+    if (tried.length) p3.push("I have already tried to settle this with " + co + " directly. I " + (tried.length > 1 ? tried.slice(0,-1).join(", ") + " and " + tried[tried.length-1] : tried[0]) + ".");
+    if (v.bSaid) p3.push(end(v.bSaid));
+    if (p3.length) parts.push(p3.join(" "));
+    if (v.bWant) parts.push("I am asking " + co + " to do the following: " + end(v.bWant));
+    return {text: parts.join("\n\n"), amt: !!amt, tried: tried.length > 0 || !!v.bSaid};
+  }
+  function render(){
+    const v = read(), empty = ids.every(i => !v[i]), d = draft(empty ? EX : v), src = empty ? EX : v;
+    $("bOut").value = d.text;
+    const words = d.text.split(/\s+/).filter(Boolean).length;
+    $("bState").textContent = empty ? "Example draft. Start typing above to replace it." : "Your draft, " + words + " words";
+    const checks = [["Dollar amount", d.amt], ["Exact problem", !!src.bKind && src.bKind !== "other" || (src.bWhat||"").length > 40], ["What you tried", d.tried], ["What you want", !!src.bWant], ["Enough detail (50 words or more)", words >= 50]];
+    $("bChecks").innerHTML = checks.map(c => `<span class="chk${c[1] ? " on" : ""}">${c[1] ? "Has" : "Missing"}: ${c[0]}</span>`).join("") +
+      (src.bKind === "report" ? `<span class="chk">Credit report complaints usually end in a correction, not money</span>` : "");
+    $("bCopied").textContent = "";
+  }
+  $("builder").addEventListener("input", render);
+  $("builder").addEventListener("submit", e => e.preventDefault());
+  $("bCopy").addEventListener("click", () => {
+    const t = $("bOut");
+    const done = () => { $("bCopied").textContent = "Copied."; };
+    const manual = () => { t.focus(); t.select(); $("bCopied").textContent = "Copy did not work here. The draft is selected, so press Ctrl+C or Cmd+C."; };
+    try { navigator.clipboard.writeText(t.value).then(done, manual); } catch (e) { manual(); }
+  });
+  render();
+})();
+
+// ---------- views ----------
+const VIEWS = ["home","which-door","if-it-fails","help-someone","scoreboard","what-wins","neighborhood","keeps-score","research"];
+const EVIDENCE = ["scoreboard","what-wins","neighborhood","keeps-score","research"];
+function showView(){
+  const h = location.hash.replace("#",""), v = VIEWS.includes(h) ? h : "home";
+  document.querySelectorAll("[data-view]").forEach(el => { el.hidden = el.dataset.view !== v; });
+  document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  const g = EVIDENCE.includes(v) ? "evidence" : "help";
+  document.querySelectorAll("[data-group]").forEach(n => { n.hidden = n.dataset.group !== g; });
+  document.querySelectorAll("[data-mode]").forEach(a => { if (a.dataset.mode === g) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  if (v === "neighborhood") hoodShow(sharedZip);
+  if (h) window.scrollTo(0,0);
+}
+let sharedZip = "";
+// ---------- which door ----------
+const DOORS = [
+  {id:"bank", name:"Bank, card, loan or credit report", who:"Consumer Financial Protection Bureau", url:"https://www.consumerfinance.gov/complaint/", link:"consumerfinance.gov/complaint",
+   covers:"Checking and savings accounts, credit cards, mortgages, student and car loans, credit reports, debt collectors, money transfers and payment apps.",
+   does:"Sends your complaint to the company and gets you a response.",
+   steps:["File online, or by phone at (855) 411-2372, where help is offered in English and many other languages.","Companies generally respond within 15 days. Some say more time is needed and give a final response within 60.","You are told when the company responds."],
+   expect:"About 1 in 7 bank account and credit card complaints filed here ended with money back, and the odds depend heavily on the company.",
+   extra:["Debit card or bank transfer you did not make: tell your bank within 60 days of the statement that shows it. The bank generally has 10 business days to investigate, and must put the money back while it looks if it needs longer.","Credit card billing error: write to the card issuer so the letter arrives within 60 days of the first bill with the error. The issuer must acknowledge within 30 days and settle it within two billing cycles.","A second option for national banks: the Office of the Comptroller of the Currency at helpwithmybank.gov contacts the bank for you and sends a letter with the result within 60 days of having a complete file. You can appeal its answer."]},
+  {id:"phone", name:"Phone, internet or TV", who:"Federal Communications Commission", url:"https://www.fcc.gov/complaints", link:"fcc.gov/complaints",
+   covers:"Billing and service problems with phone, internet, cable and satellite providers.",
+   does:"Sends a billing or service complaint to your provider.",
+   steps:["File online at the FCC's complaint site.","The provider must respond in writing within 30 days, with a copy to you and the FCC."],
+   expect:"The FCC does not resolve individual complaints about robocalls, unwanted texts and similar issues. It uses those for enforcement and policy. The FCC publishes 3.8 million complaints with no company name and no result, and it told a records requester in 2017 that it does not record how complaints are resolved."},
+  {id:"air", name:"Airline", who:"Department of Transportation", url:"https://www.transportation.gov/airconsumer/file-consumer-complaint", link:"transportation.gov/airconsumer",
+   covers:"Refunds, cancellations, delays, baggage and service on flights to, from or within the United States.",
+   does:"Takes complaints through an online portal, after you have complained to the airline.",
+   steps:["Complain to the airline in writing first. Airlines must acknowledge within 30 days and send a written response within 60.","If that fails, use the Department's online complaint portal. It does not answer complaints sent by email."],
+   expect:"Keep the date you first wrote to the airline. Its 30 and 60 day deadlines run from then. The Department requires a copy of the airline's answer and publishes only counts. Britain publishes results by airline: in its regulator's latest table, cases ended in the passenger's favor 24% of the time at easyJet and 73% at British Airways."},
+  {id:"scam", name:"Scam or fraud", who:"Federal Trade Commission", url:"https://reportfraud.ftc.gov/", link:"reportfraud.ftc.gov",
+   covers:"Scams, fraud and bad business practices. For identity theft, use IdentityTheft.gov, which gives you a recovery plan.",
+   does:"Collects your report and shares it with more than 2,000 law enforcement partners.",
+   steps:["Report online. You get next steps based on what happened and how you paid.","If you paid by card or bank transfer, contact your bank right away as well.","If you sent a wire or transfer yourself because someone tricked you, also report it to the FBI at ic3.gov the same day. Its team works with banks to freeze transfers before the money moves on.","Dispute the transfer with your bank in writing as well, within 60 days of the statement that shows it. Federal law gives you that long to report an electronic transfer you did not authorize."],
+   expect:"The FTC cannot resolve reports for individuals, and people reported losing about $16 billion to fraud in 2025. The FBI says quick reporting improves the chance of recovery. In 2025 the FBI team froze $507 million of the $833 million in domestic transfers it was asked to stop, or 61%. Complaining afterward rarely brings the money back. At the Consumer Financial Protection Bureau, 6% of the 32,677 fraud or scam complaints about money transfers, payment apps and crypto closed since 2023 ended with money back. Courts disagree on whether the law that covers unauthorized electronic transfers also covers a wire sent from online banking. A federal judge in New York ruled in January 2025 that it can, in the state's case against Citibank, and the bank appealed."},
+  {id:"car", name:"Car dealer, repair or rental", who:"Your state consumer protection office", url:"https://www.usa.gov/car-complaints", link:"usa.gov/car-complaints",
+   covers:"Deceptive dealers and ads, repair shops and car rentals. Car loans go to the Consumer Financial Protection Bureau.",
+   does:"Depends on the agency. Some investigate your complaint. Others collect complaints to build a case later.",
+   steps:["Find the right agency for your problem on the federal government's car complaints page.","Have your contract, repair orders and receipts ready."],
+   expect:"What happens next varies by state. Ask the office whether it mediates individual complaints."},
+  {id:"buy", name:"Something you bought", who:"Your state consumer protection office", url:"https://www.usa.gov/state-consumer", link:"usa.gov/state-consumer",
+   covers:"Stores, online sellers, contractors, services and most other businesses.",
+   does:"Helps with complaints against businesses and investigates scams and fraud.",
+   steps:["Gather receipts, contracts and a record of your contacts with the seller.","Find your state's office and file there. Your state attorney general takes complaints too.","If the seller is outside the United States, econsumer.gov takes the report.","If a licensed contractor took your money or left the job, ask your state's contractor licensing board whether it runs a recovery fund. Maryland's pays homeowners up to $30,000."],
+   expect:"You can also notify the Better Business Bureau. In our sample of 3,811 BBB complaints about big financial companies, 1 in 10 ended with the customer accepting the outcome. Washington's attorney general recorded savings for the consumer on about 14% of 288,869 complaints. New York City's consumer agency recorded a refund on 2% of 81,625, and referred a third elsewhere."},
+  {id:"hins", name:"Health insurance denial", who:"Your insurer, then an independent reviewer", url:"https://www.healthcare.gov/appeal-insurance-company-decision/external-review/", link:"healthcare.gov external review",
+   covers:"A health plan that refuses to pay a claim or cover a treatment.",
+   does:"An outside reviewer, not the insurer, makes the final call. The insurer is required by law to accept it.",
+   steps:["Ask the insurer to reconsider first. You have 180 days from the denial notice to file this internal appeal.","If it still says no, ask in writing for an external review within 4 months of that final notice.","Keep the denial letters and anything your doctor sent."],
+   expect:"A study of 51,394 external appeals in New York found the insurer was overturned in 47%. In California in 2024, members got the service they asked for in 73% of the 3,477 cases that reached independent review."},
+  {id:"mbill", name:"Medical bill", who:"The billing office, then a federal dispute process", url:"https://www.cms.gov/nosurprises", link:"cms.gov/nosurprises",
+   covers:"A bill you think is wrong or cannot afford.",
+   does:"The billing office can correct errors and offer payment help. A federal process covers some bills that come in far above the estimate.",
+   steps:["Call the billing office and ask for an itemized bill.","Ask for the hospital's financial assistance policy, sometimes called charity care. You can apply even after a bill has gone to collections.","If you are uninsured or paying yourself, and the bill is at least $400 over the written estimate you were given, you can start a federal dispute. It costs $25 and must begin within 120 days of the date on the bill."],
+   expect:"In a national survey, 74% of people who called about a suspected mistake got it corrected. Most people who never called assumed it would not help."},
+  {id:"ins", name:"Car or home insurance claim", who:"Your state department of insurance", url:"https://content.naic.org/consumer", link:"content.naic.org/consumer",
+   covers:"Delays, denials and low settlement offers from an insurance company or agent.",
+   does:"Takes complaints about insurers, can investigate, and can act against a company that breaks the rules.",
+   steps:["Try to settle it with the insurer first.","Find your state's insurance department through the regulators' association and file there. Have your policy and claim numbers ready."],
+   expect:"What the department can do varies by state. Connecticut and Texas publish every complaint with how it ended. Most states publish totals or nothing."},
+  {id:"else", name:"Something else", who:"USA.gov complaints directory", url:"https://www.usa.gov/consumer-complaints", link:"usa.gov/consumer-complaints",
+   covers:"Housing, travel, mortgages and other problems not listed here.",
+   does:"Points you to the federal or state office for your kind of problem.",
+   steps:["Start at the directory and pick the topic closest to yours.","Phone help is available at 1-844-USAGOV1."],
+   expect:"We have not measured outcomes for these offices."}
+];
+let curDoor = "bank";
+function renderDoor(){
+  const d = DOORS.find(x => x.id === curDoor);
+  document.getElementById("doorChips").innerHTML = DOORS.map(x => `<button type="button" class="chip" data-door="${x.id}" aria-pressed="${x.id === curDoor}">${x.name}</button>`).join("");
+  document.getElementById("doorTicket").innerHTML = `
+    <div class="tk-head"><div class="tk-name">${d.who}</div></div>
+    <p>${d.covers}</p>
+    <div class="label">What they do</div><p>${d.does}</p>
+    <div class="label">How it goes</div><ol class="steps">${d.steps.map(t => `<li>${t}</li>`).join("")}</ol>
+    ${d.extra ? `<div class="label">Clocks and other doors</div><ul class="steps">${d.extra.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
+    <div class="label">What to expect</div><p>${d.expect}</p>
+    <p><a href="${d.url}">${d.link}</a></p>`;
+}
+document.getElementById("doorChips").addEventListener("click", e => { const b = e.target.closest("[data-door]"); if (b){ curDoor = b.dataset.door; renderDoor(); } });
+renderDoor();
+// ---------- neighborhood ----------
+let HNAMES = null; const HSHARD = {};
+async function hoodShow(z){
+  const el = document.getElementById("hoodTicket"), body = document.getElementById("hoodBody");
+  if (!z && ZIPS) { const big = Object.entries(ZIPS.z5).sort((a,b) => b[1][1] - a[1][1]); z = big.length ? big[0][0] : ""; }
+  if (!z) return;
+  document.getElementById("hoodIn").value = z;
+  if (!/^\d{5}$/.test(z)) { el.innerHTML = `<p class="note">Enter a five-digit zip code.</p>`; body.hidden = true; return; }
+  try {
+    if (!HNAMES) HNAMES = await fetch("hood/names.json").then(r => r.json());
+    if (!HSHARD[z[0]]) HSHARD[z[0]] = await fetch("hood/" + z[0] + ".json").then(r => r.json());
+  } catch (e) { el.innerHTML = `<p class="note">The neighborhood data did not load. Reload the page to try again.</p>`; body.hidden = true; return; }
+  const h = HSHARD[z[0]][z], a = ZIPS && ZIPS.z5[z], b = ZIPS && ZIPS.z3[z.slice(0,3)];
+  if (!h) { el.innerHTML = `<div class="tk-head"><div class="tk-name">${z}</div></div><p class="note">No complaints on record from this zip code since 2023.</p>`; body.hidden = true; return; }
+  sharedZip = z;
+  const odds = a && a[1] >= 50 ? a : b, oddsLab = a && a[1] >= 50 ? "this zip code" : "the " + z.slice(0,3) + " area";
+  el.innerHTML = `
+    <div class="tk-head"><div class="tk-name">${z}</div><div class="tk-no">since 2023</div></div>
+    <div class="odds"><div class="big" style="color:var(--ink)">${num(h[0])}</div><div class="odds-text">complaints filed from here.</div></div>
+    <div class="facts">
+      ${odds ? `<div>Bank and card complaints from ${oddsLab} that ended with money back <span class="n">(${num(odds[0])} of ${num(odds[1])})</span></div><div class="p">${pct(odds[0]/odds[1])}</div>` : ""}
+      <div>Same, whole country</div><div class="p">${pct(ZNAT)}</div>
+      ${a && a[2] ? `<div>Typical household income <span class="n">(U.S. $${num(USINC)})</span></div><div class="p">$${num(a[2])}</div>` : ""}
+    </div>`;
+  const bar = (name, n, max, cls) => `<div class="row static w"><span class="nm">${name}</span><span class="tr"><span class="fl ${cls}" style="width:${(n/max*100).toFixed(1)}%"></span></span><span class="pc">${num(n)}</span></div>`;
+  document.getElementById("hoodKinds").innerHTML = h[1].map(k => bar(HNAMES.products[k[0]], k[1], h[1][0][1], "any")).join("");
+  document.getElementById("hoodCos").innerHTML = h[2].length ? h[2].map(k => bar(HNAMES.companies[k[0]], k[1], h[2][0][1], "")).join("") : `<p class="note">None on record.</p>`;
+  body.hidden = false;
+}
+document.getElementById("hoodForm").addEventListener("submit", e => { e.preventDefault(); hoodShow(document.getElementById("hoodIn").value.trim()); });
+window.addEventListener("hashchange", showView);
+document.getElementById("boardBankYears").innerHTML = BANKYEARS.map(y =>
+  `<div class="row static w"><span class="nm">${y[0]}${y[0] === 2026 ? " so far" : ""}</span><span class="tr"><span class="fl${y[2] < 12 ? " bad" : ""}" style="width:${(y[2]/22.9*100).toFixed(1)}%"></span></span><span class="pc">${y[2] < 12 ? y[2].toFixed(1) : Math.round(y[2])}%</span></div>`).join("");
+document.getElementById("boardIssuers").innerHTML = ISSUERS.map(c =>
+  `<div class="row static w"><span class="nm">${c[0]}</span><span class="tr"><span class="fl" style="width:${(c[2]/59.7*100).toFixed(1)}%"></span></span><span class="pc">${Math.round(c[2])}%</span></div>`).join("");
+renderLens();
+fetch("zips.json").then(r => r.json()).then(d => {
+  ZIPS = d;
+  const big = Object.entries(d.z5).filter(([k,v]) => v[1] >= 100), rs = big.map(([k,v]) => v[0]/v[1]).sort((a,b) => a-b);
+  const start = big.sort((a,b) => b[1][1] - a[1][1])[0][0];
+  document.getElementById("zipIn").value = start; renderZip(start); showView();
+  document.getElementById("zipSpread").textContent = `Among the ${num(big.length)} zip codes with at least 100 closed complaints, the bottom tenth saw money back ${pct(rs[Math.floor(rs.length/10)])} of the time or less, the middle one ${pct(rs[Math.floor(rs.length/2)])}, and the top tenth ${pct(rs[Math.floor(rs.length*9/10)])} or more. The box starts on the zip code with the most complaints.`;
+}).catch(() => { document.getElementById("zipTicket").innerHTML = `<p class="note">The zip code data did not load. Reload the page to try again.</p>`; });
+fetch("words.json").then(r => r.json()).then(d => {
+  WORDS = d; WMAP = new Map(d.terms.map(t => [t[0], t]));
+  const solid = d.terms.filter(t => t[1] >= 1500 && t[3] >= 20), by = [...solid].sort((a,b) => b[2]/b[3] - a[2]/a[3]);
+  document.getElementById("boardWin").innerHTML = pick(by, 12).map(t => wordRow(t,"")).join("");
+  document.getElementById("boardLose").innerHTML = pick(by.reverse(), 12).map(t => wordRow(t,"bad")).join("");
+  document.getElementById("wordChips").innerHTML = ["late fee","refund","fcra","lawsuit","attorney","please","elderly","police report"].filter(w => WMAP.has(w)).map(w => `<button type="button" class="chip" data-w="${w}">${w}</button>`).join("");
+  renderWord("late fee");
+}).catch(() => { document.getElementById("wordTicket").innerHTML = `<p class="note">The phrase data did not load. Reload the page to try again.</p>`; });
+showView();
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-jump]"); if (!b) return;
+  const t = document.getElementById(b.dataset.jump); if (!t) return;
+  const v = t.closest(".view");
+  if (v && v.hidden) { location.hash = v.dataset.view; setTimeout(() => t.scrollIntoView({block:"start"}), 120); }
+  else t.scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  const t = document.getElementById(b.dataset.copy), st = document.getElementById(b.dataset.copy + "-s");
+  const manual = () => { t.focus(); t.select(); st.textContent = "Copy did not work here. The text is selected, so press Ctrl+C or Cmd+C."; };
+  try { navigator.clipboard.writeText(t.value).then(() => { st.textContent = "Copied."; }, manual); } catch (err) { manual(); }
+});
+
+document.getElementById("printBtn").addEventListener("click", () => { try { window.print(); } catch (err) {} });
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-go]"); if (!a) return;
+  const id = a.dataset.go; setTimeout(() => { const t = document.getElementById(id); if (t) t.scrollIntoView({block:"start"}); }, 80);
+});
+</script>
+</body>
+</html>

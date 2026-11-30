@@ -41,7 +41,7 @@ structured data as citations.
 
 | To change | Edit |
 |---|---|
-| "Currently down these holes" | add a new dated entry at the top of `content/now.json`. Old entries stay in the log at `/now/`. |
+| "Currently down these holes" | add a new dated entry at the top of `content/now.json`. Old entries stay in the log at `/now/`. An item may carry an optional `"url"` to make its title a link. |
 | A link to something published elsewhere | add an entry to `content/elsewhere.json` |
 | Which outside pieces show on the home page | `"featured": true` in that file |
 | Contact method | `contact_email` in `content/site.json` (blank = LinkedIn) |
