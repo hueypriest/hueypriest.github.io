@@ -94,6 +94,7 @@ input[type=text]{font:500 1.1rem var(--mono);color:var(--ink);background:var(--c
 input[type=text]:focus-visible{outline:3px solid var(--fix);outline-offset:2px}
 .inrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .go{font:600 .95rem var(--body);background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:11px 16px;cursor:pointer}
+.go:disabled{opacity:.45;cursor:not-allowed}
 .go:focus-visible{outline:3px solid var(--fix);outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr;gap:18px}
 @media (min-width:600px){.two{grid-template-columns:1fr 1fr}}
@@ -272,9 +273,10 @@ body:not([data-view="home"]) h1{font-size:1.5rem}
       <p>A specific fee, refund or broken offer beat expectations at both the Bureau and the Better Business Bureau. So did saying who you had already called, emailed or chatted with.</p>
       <p class="src"><span class="tag t-count">Our count</span> The same 355,240 stories, plus 3,811 Better Business Bureau complaints. <button type="button" class="jump" data-jump="word-h">See the numbers</button></p>
     </div></details></li>
-    <li class="step"><details><summary><span class="rec-n">4</span><span class="step-t">Write it yourself, with detail</span></summary><div class="step-b">
-      <p>Stories under 50 words got money 6% of the time. At 200 words or more it was 17% or higher. About 12,800 complaints built on one Zelle script got nothing, and citing statutes did worse than expected.</p>
-      <p class="src"><span class="tag t-count">Our count</span> The same 355,240 stories. <button type="button" class="jump" data-jump="build-h">Build a draft</button></p>
+    <li class="step"><details><summary><span class="rec-n">4</span><span class="step-t">Use your own words, not a form letter</span></summary><div class="step-b">
+      <p>About half of the stories the Bureau published are a letter shared between strangers. Outside the credit bureaus, those got money 0.2% of the time. One-of-a-kind stories at the same company, for the same product and year, point to 1.4%.</p>
+      <p>Length helps too. Stories under 50 words got money 6% of the time. At 200 words or more it was 17% or higher. Citing statutes did worse than expected.</p>
+      <p class="src"><span class="tag t-count">Our count</span> 2.7 million stories published from November 2022 to August 2026, grouped by shared wording, and the 355,240 bank and card stories. <button type="button" class="jump" data-jump="build-h">Build a draft</button></p>
     </div></details></li>
     <li class="step"><details><summary><span class="rec-n">5</span><span class="step-t">Tricked into sending money? Report it the same day</span></summary><div class="step-b">
       <p>The FBI froze 61% of the domestic transfers it was asked to stop in 2025. Once the money is gone, complaining rarely brings it back. 6% of scam complaints to the Bureau ended with a refund.</p>
@@ -297,7 +299,7 @@ body:not([data-view="home"]) h1{font-size:1.5rem}
 
 <section aria-labelledby="build-h">
   <h2 id="build-h">Build your complaint</h2>
-  <p class="note">Answer in your own words and get a draft with the parts winning complaints shared. Nothing you type leaves this page or is saved. Leave out account numbers and your Social Security number.</p>
+  <p class="note">Answer in your own words. The draft is only what you typed, put in order. We add no sentences of our own, because form letters did worse. Write about one company and one problem. Nothing you type leaves this page or is saved. Leave out account numbers and your Social Security number.</p>
   <form class="builder" id="builder" autocomplete="off">
     <label for="bCo">Company</label>
     <input type="text" id="bCo" placeholder="Name of the bank, card or app">
@@ -313,7 +315,7 @@ body:not([data-view="home"]) h1{font-size:1.5rem}
       <option value="other">Something else</option>
     </select>
     <label for="bWhat">What happened, in order</label>
-    <textarea id="bWhat" rows="4" placeholder="Start with the first thing that went wrong. Include dates if you have them."></textarea>
+    <textarea id="bWhat" rows="4" placeholder="Start with the first thing that went wrong. Use dates and names. This opens your complaint, so say it your way."></textarea>
     <div class="pair">
       <div><label for="bAmt">Dollar amount</label><input type="text" id="bAmt" inputmode="decimal" placeholder="35.00"></div>
       <div><label for="bDate">When it happened</label><input type="text" id="bDate" placeholder="October 14, 2026"></div>
@@ -328,13 +330,13 @@ body:not([data-view="home"]) h1{font-size:1.5rem}
     <label for="bSaid">What they told you</label>
     <textarea id="bSaid" rows="2" placeholder="Who you reached, when, and what they said. Add a reference number if you got one."></textarea>
     <label for="bWant">What you want them to do</label>
-    <input type="text" id="bWant" placeholder="Refund the $35 fee">
+    <input type="text" id="bWant" placeholder="One thing they can say yes to, like: Refund the $35 fee">
   </form>
   <div class="label" id="bState">Example draft. Start typing above to replace it.</div>
   <textarea id="bOut" rows="12" readonly aria-label="Your complaint draft"></textarea>
   <div class="checks" id="bChecks"></div>
   <div class="inrow"><button class="go" type="button" id="bCopy">Copy draft</button><span class="note" id="bCopied" role="status"></span></div>
-  <p class="note">When it reads right, paste it into the Bureau's form at <a href="https://www.consumerfinance.gov/complaint/">consumerfinance.gov/complaint</a>. Filing is free. Read it once more first and change anything that does not sound like you.</p>
+  <p class="note">When it reads right, paste it into the Bureau's form at <a href="https://www.consumerfinance.gov/complaint/">consumerfinance.gov/complaint</a>. Filing is free. Read it once more first and change anything that does not sound like you. Do not paste in paragraphs from a letter you found online.</p>
 </section>
 
 <section aria-labelledby="letters-h">
@@ -503,6 +505,7 @@ body:not([data-view="home"]) h1{font-size:1.5rem}
     <li>Complaints still in progress are left out of every percentage.</li>
     <li>The neighborhood page counts every complaint filed from a zip code since 2023, including those still in progress.</li>
     <li>The complaint builder only arranges what you type. It adds no facts, is not legal advice, and does not file anything for you.</li>
+    <li>Form letters: we grouped 2,711,935 published stories by shared wording. 52% belong to a letter found in five or more ZIP codes, almost all of them credit bureau disputes. The file has no person ID, so ZIP code stands in for a person. Only stories people agreed to publish are counted. The money gap is a pattern. People who use form letters may also have different problems.</li>
     <li>The credit bureau chart counts any relief, with or without money, because credit report complaints rarely involve cash.</li>
     <li>The BBB figures were gathered from public BBB profile pages with a third-party tool, Crawlora, between November 23 and 25, 2026. This page is not affiliated with or endorsed by the BBB.</li>
     <li>The state figures count checking and savings complaints only. States with a few hundred complaints will swing more from year to year.</li>
@@ -1046,32 +1049,36 @@ document.getElementById("boardDollar").innerHTML = [["Story states a dollar amou
   const KIND = {fee:"a fee I should not have been charged", refund:"a refund I am owed", charge:"a charge or transfer I did not make", offer:"a bonus or offer that was not honored", held:"money being held or an account that was closed", report:"a mistake on my credit report", other:""};
   const read = () => Object.fromEntries(ids.map(i => [i, $(i).type === "checkbox" ? $(i).checked : $(i).value.trim()]));
   const end = t => t && !/[.!?]$/.test(t) ? t + "." : t;
+  const BLANK = /\[[^\]]*\]|_{3,}|\bx{4,}\b/i, LAW = /u\.?\s?s\.?\s?c\b|\bfcra\b|\bfdcpa\b|fair credit reporting act|\b16\d\d[a-z]?\b/i;
   function draft(v){
-    const co = v.bCo || "the company", parts = [];
-    parts.push("I am filing this complaint about " + co + (KIND[v.bKind] ? ". It is about " + KIND[v.bKind] : "") + ".");
-    let p2 = [];
-    if (v.bDate) p2.push("This happened on " + v.bDate.replace(/[.]$/,"") + ".");
-    if (v.bWhat) p2.push(end(v.bWhat));
-    const amt = v.bAmt.replace(/[^0-9.,]/g,"");
-    if (amt) p2.push("The amount involved is $" + amt + ".");
-    if (p2.length) parts.push(p2.join(" "));
-    const tried = [[v.bCall,"called"],[v.bEmail,"wrote to them"],[v.bChat,"used their app or chat"],[v.bVisit,"went in person"],[v.bDisp,"filed a dispute with them"]].filter(t => t[0]).map(t => t[1]);
+    const parts = [];
+    if (v.bWhat) parts.push(end(v.bWhat));
+    const amt = v.bAmt.replace(/[^0-9.,]/g,""), facts = [];
+    if (v.bCo) facts.push("Company: " + v.bCo);
+    if (amt) facts.push("Amount: $" + amt);
+    if (v.bDate) facts.push("Date: " + v.bDate.replace(/[.]$/,""));
+    if (facts.length) parts.push(facts.join("\n"));
+    const tried = [[v.bCall,"called"],[v.bEmail,"wrote"],[v.bChat,"app or chat"],[v.bVisit,"in person"],[v.bDisp,"dispute filed"]].filter(t => t[0]).map(t => t[1]);
     let p3 = [];
-    if (tried.length) p3.push("I have already tried to settle this with " + co + " directly. I " + (tried.length > 1 ? tried.slice(0,-1).join(", ") + " and " + tried[tried.length-1] : tried[0]) + ".");
+    if (tried.length) p3.push("Already tried: " + tried.join(", ") + ".");
     if (v.bSaid) p3.push(end(v.bSaid));
     if (p3.length) parts.push(p3.join(" "));
-    if (v.bWant) parts.push("I am asking " + co + " to do the following: " + end(v.bWant));
+    if (v.bWant) parts.push("What I want: " + end(v.bWant));
     return {text: parts.join("\n\n"), amt: !!amt, tried: tried.length > 0 || !!v.bSaid};
   }
+  let ready = false;
   function render(){
     const v = read(), empty = ids.every(i => !v[i]), d = draft(empty ? EX : v), src = empty ? EX : v;
     $("bOut").value = d.text;
     const words = d.text.split(/\s+/).filter(Boolean).length;
-    $("bState").textContent = empty ? "Example draft. Start typing above to replace it." : "Your draft, " + words + " words";
-    const checks = [["Dollar amount", d.amt], ["Exact problem", !!src.bKind && src.bKind !== "other" || (src.bWhat||"").length > 40], ["What you tried", d.tried], ["What you want", !!src.bWant], ["Enough detail (50 words or more)", words >= 50]];
+    const typed = [src.bWhat, src.bSaid, src.bWant].join(" "), blanks = BLANK.test(typed);
+    $("bState").textContent = empty ? "Example only. It cannot be copied. Start typing above to replace it." : "Your draft, " + words + " words";
+    const checks = [["Dollar amount", d.amt], ["What happened, in your words", (src.bWhat||"").length > 40], ["What you tried", d.tried], ["One clear thing you want", !!src.bWant], ["Enough detail (50 words or more)", words >= 50], ["No blanks or brackets left", !blanks]];
     $("bChecks").innerHTML = checks.map(c => `<span class="chk${c[1] ? " on" : ""}">${c[1] ? "Has" : "Missing"}: ${c[0]}</span>`).join("") +
+      (LAW.test(typed) ? `<span class="chk">You cite a law. Past complaints that did so got money less often than expected. Your own facts matter more</span>` : "") +
       (src.bKind === "report" ? `<span class="chk">Credit report complaints usually end in a correction, not money</span>` : "");
-    $("bCopied").textContent = "";
+    const need = empty ? "Type your own complaint first." : !v.bWhat ? "Add what happened before you copy." : !v.bWant ? "Add what you want them to do before you copy." : blanks ? "Fill in or remove the blank or bracket before you copy." : "";
+    ready = !need; $("bCopy").disabled = !ready; $("bCopied").textContent = need;
   }
   $("builder").addEventListener("input", render);
   $("builder").addEventListener("submit", e => e.preventDefault());
