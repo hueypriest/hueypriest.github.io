@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#f1f2ee">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Does Appealing Work?</title>
 <meta name="description" content="How often people who appeal a denial, a fine, a ban or a bill win, across 197 types of appeal in the United States and United Kingdom. See the odds, write your appeal, or help someone else with theirs.">
@@ -16,23 +18,13 @@
 <style>
 /* Layout idea: a complaint ticket. One column, a ticket card that reprints when you pick, then the scoreboard. */
 :root{
-  --paper:#eef1f4; --card:#ffffff; --ink:#152233; --muted:#5a6878; --rule:#cfd6de;
-  --stamp:#c8102e; --money:#0f7b4f; --fix:#2f6fb5; --talk:#aab4c0; --ghost:#c8102e;
+  /* light only, matched to hueypriest.com's light theme */
+  --paper:#f1f2ee; --card:#fbfbf9; --ink:#17191d; --muted:#4a4f57; --rule:#d2d5cd;
+  --stamp:#bf3b2b; --money:#0f7b4f; --fix:#33506b; --talk:#b4b8b0; --ghost:#bf3b2b;
   --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --paper:#101820; --card:#18232f; --ink:#e8edf2; --muted:#9aa8b6; --rule:#2c3a49;
-    --stamp:#ff5a6e; --money:#3ecf8e; --fix:#6aa9ec; --talk:#4a5a6b; --ghost:#ff5a6e;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#101820; --card:#18232f; --ink:#e8edf2; --muted:#9aa8b6; --rule:#2c3a49;
-  --stamp:#ff5a6e; --money:#3ecf8e; --fix:#6aa9ec; --talk:#4a5a6b; --ghost:#ff5a6e;
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
