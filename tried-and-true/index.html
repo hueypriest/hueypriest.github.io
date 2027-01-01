@@ -264,6 +264,7 @@ h2{font-family:var(--display);font-weight:400;font-size:1.55rem;line-height:1.2;
       <li><i class="dia"></i><span>every book is a public scan on the Internet Archive, most of them from the Library of Congress. each recipe here shows a picture of itself cut from the scan and links to its exact page.</span></li>
       <li><i class="dia blue"></i><span>the recipe text was read by machine from the scan, then picked out and tidied by an AI model (Claude). it was told to copy, not rewrite, and to fix only plain misreadings.</span></li>
       <li><i class="dia ochre"></i><span id="aboutCheck">a separate program then compared every recipe, word by word, with the scan text.</span></li>
+      <li id="aboutSecondLi" hidden><i class="dia blue"></i><span id="aboutSecond"></span></li>
       <li><i class="dia"></i><span>the ingredient lists are a reading aid drawn from each recipe. the words under "as printed" are the source.</span></li>
     </ul>
     <h3 class="h3">checked by a person</h3>
@@ -367,7 +368,7 @@ function sorted(a){
   return a.slice().sort(function(x,y){
     if(s==="old")return B[x.b].year-B[y.b].year||x.id-y.id;
     if(s==="new")return B[y.b].year-B[x.b].year||x.id-y.id;
-    if(s==="az")return x.t.localeCompare(y.t);
+    if(s==="az")return x.t.replace(/^\W+/,"").localeCompare(y.t.replace(/^\W+/,""));
     return x.mix-y.mix;
   });
 }
@@ -622,6 +623,9 @@ function renderAbout(){
   var ys=BL.map(function(b){return b.year}),signed=R.filter(function(r){return r.by}).length,unclear=R.filter(function(r){return !r.by&&r.cf===UNCLEAR}).length;
   $("aboutCounts").textContent=R.length+" recipes from "+BL.length+" church cookbooks, published between "+Math.min.apply(null,ys)+" and "+Math.max.apply(null,ys)+". "+signed+" carry a cook's name, "+(R.length-signed-unclear)+" were printed unsigned, and "+unclear+" have a name the scan could not read.";
   if(META.submitted)$("aboutCheck").textContent="a separate program then compared every recipe, word by word, with the scan text. of "+META.submitted+" recipes picked out, "+META.dropped+" failed and were thrown out, and "+META.duplicate+" were repeats. a cook's name was kept only if it sits next to the recipe in the scan. names the scan garbled were left off and marked as unclear.";
+  if(META.check){var K=META.check,nf=function(n,w){return n+" "+w+(n===1?"":"s")};
+    $("aboutSecond").textContent="that program cannot see a misread the scan text already holds. so a second AI reader compared "+K.full+" recipes with their page pictures, word by word: all "+K.numerals+" whose scan text has numerals, all "+K.picture+" read from a picture, and "+K.random+" drawn at random. it found "+nf(K.amounts,"wrong amount")+(K.amounts_note?" ("+K.amounts_note+")":"")+", "+nf(K.names,"wrong or missing name")+" and "+nf(K.towns,"missing town")+", "+nf(K.titles,"wrong title")+" and "+nf(K.words,"wrong word")+". for the other "+K.rest+" it compared titles, names and towns only, and found "+K.rest_fixed+" to correct, "+K.hand+" of them names signed by hand that no machine text holds. all of these are corrected. a title in square brackets is not printed in the book. in those "+K.rest+" the recipe text itself has not been compared with the picture, and in "+K.slips+" places the typed text quietly mends a printer's slip (\"sngar\" for sugar).";
+    $("aboutSecondLi").hidden=false}
   if(META.vision_baking)$("aboutVision").textContent="in the sampled books, recipes with garbled fractions were first passed over, which tilted the sample away from baking. two later passes added baking back: one from the books that print fractions in words, and one of "+META.vision_baking+" recipes read from the page pictures in the books whose machine text garbles fractions. "+(META.amounts_fixed||0)+" recipes with garbled amounts were corrected from the picture, and "+(META.amounts_unclear||0)+" still carry a warning.";
   var full=BL.filter(function(b){return b.full});
   $("aboutSample").textContent=full.length+" books are indexed in full: "+full.map(function(b){return b.title+" ("+b.city+", "+b.year+")"}).join("; ")+". the rest are samples of about fourteen to twenty recipes a book, chosen to spread across types.";
