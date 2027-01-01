@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tried and true: church cookbook recipes</title>
-<meta name="description" content="1,684 recipes from 46 American church cookbooks, 1873 to 1930. Search by ingredient, place or cook, and see each recipe as printed on its scanned page.">
+<title>Tried and true: community cookbook recipes</title>
+<meta name="description" content="2,034 recipes from 67 American church and club cookbooks, 1873 to 1930. Search by ingredient, place or cook, and see each recipe as printed on its scanned page.">
 <link rel="canonical" href="https://hueypriest.com/tried-and-true/">
 <meta property="og:title" content="Tried and true">
-<meta property="og:description" content="1,684 recipes from 46 American church cookbooks, 1873 to 1930. Search by ingredient, place or cook, and see each recipe as printed on its scanned page.">
+<meta property="og:description" content="2,034 recipes from 67 American church and club cookbooks, 1873 to 1930. Search by ingredient, place or cook, and see each recipe as printed on its scanned page.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hueypriest.com/tried-and-true/">
 <meta name="author" content="Erik Martin">
@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#f1f2ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://hueypriest.com/tried-and-true/#page", "url": "https://hueypriest.com/tried-and-true/", "name": "Tried and true: an index of church cookbook recipes", "description": "1,684 recipes from 46 American church cookbooks, 1873 to 1930. Search by ingredient, place or cook, and see each recipe as printed on its scanned page.", "inLanguage": "en-US", "dateModified": "2026-12-31", "author": {"@id": "https://hueypriest.com/#erik"}, "isPartOf": {"@id": "https://hueypriest.com/#site"}, "about": ["Community cookbooks", "Church cookbooks", "American cooking, 1873 to 1930"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://hueypriest.com/tried-and-true/#page", "url": "https://hueypriest.com/tried-and-true/", "name": "Tried and true: an index of community cookbook recipes", "description": "2,034 recipes from 67 American church and club cookbooks, 1873 to 1930. Search by ingredient, place or cook, and see each recipe as printed on its scanned page.", "inLanguage": "en-US", "dateModified": "2027-01-01", "author": {"@id": "https://hueypriest.com/#erik"}, "isPartOf": {"@id": "https://hueypriest.com/#site"}, "about": ["Community cookbooks", "Church cookbooks", "American cooking, 1873 to 1930"]}</script>
 <link rel="preload" href="/assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{ font-family:"Monoton"; font-weight:400; font-style:normal; font-display:swap; src:url("/assets/fonts/monoton-latin-400-normal.woff2") format("woff2"); }
@@ -71,9 +71,9 @@ nav.tabs a[aria-current="page"]{background:var(--red);color:#fff}
 </style>
 <header class="wrap mast">
   <a class="home" href="/">hueypriest<b>.</b>com</a>
-  <div class="label">an index of church cookbook recipes</div>
+  <div class="label">an index of community cookbook recipes</div>
   <h1>tried and true</h1>
-  <p class="sub" id="sub">recipes from american church cookbooks, each one tied to the library scan it came from.</p>
+  <p class="sub" id="sub">recipes from american church and club cookbooks, each one tied to the library scan it came from.</p>
   <nav class="tabs" aria-label="sections">
     <a href="#recipes" data-tab="recipes">recipes</a>
     <a href="#cookbooks" data-tab="cookbooks">cookbooks</a>
@@ -134,6 +134,7 @@ h2{font-family:var(--display);font-weight:400;font-size:1.55rem;line-height:1.2;
         <label class="sel"><span class="label">ingredient</span><select id="f-ing"></select></label>
         <label class="sel"><span class="label">state</span><select id="f-st"></select></label>
         <label class="sel"><span class="label">decade</span><select id="f-dec"></select></label>
+        <label class="sel"><span class="label">made by</span><select id="f-kd"></select></label>
         <label class="sel"><span class="label">denomination</span><select id="f-den"></select></label>
         <label class="sel"><span class="label">cookbook</span><select id="f-b"></select></label>
         <label class="sel"><span class="label">cook credited as</span><select id="f-cf"></select></label>
@@ -209,7 +210,7 @@ h2{font-family:var(--display);font-weight:400;font-size:1.55rem;line-height:1.2;
 
 <section id="v-places" hidden>
   <h2>by place</h2>
-  <p class="lede">where the churches stood. tap a state to see its recipes.</p>
+  <p class="lede">where the churches and clubs stood. tap a state to see its recipes.</p>
   <ul class="rows places" id="places" style="margin-top:14px"></ul>
 </section>
 
@@ -263,7 +264,7 @@ ul.plain{list-style:none;margin:6px 0 0;padding:0}ul.plain li{padding:5px 0;bord
   <div class="about">
     <h2>about this index</h2>
     <p id="aboutCounts"></p>
-    <p>church cookbooks were made to raise money. a ladies' aid society or a guild collected recipes from members, found a local printer, sold advertising to the hardware store, and sold the book. libraries mostly did not collect them. the ones here survive because a few libraries did, and later scanned them.</p>
+    <p>community cookbooks were made to raise money. most came from churches, so "church cookbook" often stands for all of them. but women's clubs, lodges, suffrage leagues, temperance unions, synagogue sisterhoods, hospital aids and library associations made them the same way. a ladies' aid society, a guild or a club committee collected recipes from members, found a local printer, sold advertising to the hardware store, and sold the book. libraries mostly did not collect them. the ones here survive because a few libraries did, and later scanned them.</p>
     <h3 class="h3">how it was made</h3>
     <ul>
       <li><i class="dia"></i><span>every book is a public scan on the Internet Archive, most of them from the Library of Congress. each recipe here shows a picture of itself cut from the scan and links to its exact page.</span></li>
@@ -290,7 +291,7 @@ ul.plain{list-style:none;margin:6px 0 0;padding:0}ul.plain li{padding:5px 0;bord
     <ul>
       <li><i class="dia"></i><span>nothing after 1930. books published in the United States through 1930 are in the public domain, so the index stops there.</span></li>
       <li><i class="dia blue"></i><span>no Catholic parish cookbook yet. none is on the Internet Archive, where every book here comes from. at least two are listed as scanned elsewhere and have not been read for this index: the Practical Cook Book of the St. Aloysius Church fair, Washington, 1887, at the Library of Congress, and the Badger Cook Book of the Married Ladies' Sodality of St. Patrick's, Green Bay, 1909, at HathiTrust.</span></li>
-      <li><i class="dia"></i><span>no Black church cookbook. a search of the Internet Archive, the Library of Congress guide and HathiTrust's cookbook lists found none from these years as an open scan. they existed. the nearest open book is the Federation Cook Book, recipes from the colored women of California, Pasadena, 1910, the work of women's clubs and not of a church.</span></li>
+      <li><i class="dia"></i><span>no Black church cookbook. a search of the Internet Archive, the Library of Congress guide and HathiTrust's cookbook lists found none from these years as an open scan. they existed. the Federation Cook Book, recipes from the colored women of California (Pasadena, 1910), is here: the work of women's clubs, many of whose members name their church or town.</span></li>
       <li><i class="dia ochre"></i><span>one book was read and left out: the Raleigh Recipe Book from Christ Church, Raleigh. it prints no date. the catalog says 1900, and its advertisements (a Checker Cab service among them) look later.</span></li>
     </ul>
     <h3 class="h3">the count, by type</h3>
@@ -339,26 +340,26 @@ footer p{color:var(--faint);font-size:15px;max-width:62ch;margin:16px 0 0}
 (function(){
 "use strict";
 var R=[],B={},BL=[],KEY={},TR={},TL=[],G=[],GM={},META={},CH=[],OUT=[],OUTK={};
-var state={q:"",f:{c:"",st:"",dec:"",den:"",b:"",cf:""},ing:[],g:"",sort:"mix",shown:40,draft:{}};
+var state={q:"",f:{c:"",st:"",dec:"",kd:"",den:"",b:"",cf:""},ing:[],g:"",sort:"mix",shown:40,draft:{}};
 var listScroll=0,current=[],openKey=null;
 var db=null,dbWrite=true,checks={},cooks={},localChecks={},pending={};
 var VIEWS=["recipes","recipe","cookbooks","places","travels","glossary","about","check"];
 var SWEET={"Cakes":1,"Cookies & Doughnuts":1,"Pies & Pastry":1,"Puddings & Desserts":1,"Ice Cream & Frozen":1,"Candy":1};
 var PANTRY={"Pickles & Relishes":1,"Preserves & Jellies":1,"Beverages":1,"Invalid Cookery":1,"Household & Remedies":1};
-var FACETS=[["c","any type"],["st","any state"],["dec","any decade"],["den","any denomination"],["b","any cookbook"],["cf","any credit"]];
+var FACETS=[["c","any type"],["st","any state"],["dec","any decade"],["kd","any kind of group"],["den","any denomination"],["b","any cookbook"],["cf","any credit"]];
 var UNCLEAR="name unclear in the scan";
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function tone(c){return SWEET[c]?"":(PANTRY[c]?" ochre":" blue")}
 function alt(i){return i%3===1?" blue":i%3===2?" ochre":""}
-function val(r,k){var b=B[r.b];return k==="c"?r.c:k==="st"?b.state:k==="dec"?b.dec:k==="den"?b.denom:k==="b"?r.b:r.cf}
+function val(r,k){var b=B[r.b];return k==="c"?r.c:k==="st"?b.state:k==="dec"?b.dec:k==="kd"?b.kind:k==="den"?b.denom:k==="b"?r.b:r.cf}
 function bookName(b){return b.title+" ("+b.city+", "+b.year+")"}
 function who(r){return r.by?esc(r.by):(r.cf===UNCLEAR?UNCLEAR:"unsigned")}
 function place(b){return [b.city,b.state].filter(Boolean).join(", ")}
 function scan(b,q){return "https://archive.org/details/"+encodeURIComponent(b.id)+(q?"?q="+encodeURIComponent('"'+q+'"'):"")}
 function pageLink(r){var b=B[r.b];return typeof r.pn==="number"?"https://archive.org/details/"+encodeURIComponent(b.id)+"/page/n"+r.pn+"/mode/1up":scan(b,r.t)}
 function figHTML(r){var b=B[r.b],p=r.sp;if(!p)return "";return '<figure class="scanfig"><a href="'+pageLink(r)+'" target="_blank" rel="noopener" style="position:relative;overflow:hidden;aspect-ratio:'+p[2]+" / "+p[3]+'"><img src="s/'+("00"+p[0]).slice(-3)+'.webp" loading="lazy" alt="the recipe as printed, cut from the scanned page" style="position:absolute;left:0;top:'+(-100*p[1]/p[3]).toFixed(3)+"%;width:"+(100*760/p[2]).toFixed(3)+'%;max-width:none"></a><figcaption>the recipe as printed. cut from the scan'+(b.library?" held by "+esc(b.library):"")+", served by the Internet Archive. tap it to open the page.</figcaption></figure>"}
-function emptyF(){return {c:"",st:"",dec:"",den:"",b:"",cf:""}}
+function emptyF(){return {c:"",st:"",dec:"",kd:"",den:"",b:"",cf:""}}
 function showOnly(patch){state.f=emptyF();state.ing=[];state.g="";state.q="";$("q").value="";for(var k in patch){if(k==="q"){state.q=patch.q;$("q").value=patch.q}else if(k==="g")state.g=patch.g;else state.f[k]=patch[k]}state.shown=40;listScroll=0;render()}
 
 function matches(r,skip){
@@ -428,7 +429,7 @@ function outLink(w){return "https://archive.org/details/"+encodeURIComponent(w.i
 function outName(w){return w.same?esc(w.same):"<i>"+esc(w.t)+"</i>"+(/\d{4}/.test(w.t.replace(/\(.*\)/,"").slice(-5))||/printing/.test(w.t)?"":", "+w.y)}
 function outHTML(r,b){
   var f=OUTK[r.k];if(!f||!f.works.length)return "";
-  var first=f.works[0],h="<p>"+(f.early?"it was in print before any church book here had it. ":"it was also printed outside these books. ")+"the earliest found: "+outName(first)+".</p>";
+  var first=f.works[0],h="<p>"+(f.early?"it was in print before any book here had it. ":"it was also printed outside these books. ")+"the earliest found: "+outName(first)+".</p>";
   h+='<ul class="plain small">'+f.works.slice(0,6).map(function(w){return '<li><a href="'+outLink(w)+'" target="_blank" rel="noopener">'+outName(w)+"</a> · "+Math.round(w.sc*100)+"% the same words"+(w.n>1?" · "+w.n+" scans":"")+"</li>"}).join("")+"</ul>";
   var rest=f.works.length-6+f.more;if(rest>0)h+='<p class="small">and '+rest+" more.</p>";
   return h;
@@ -480,7 +481,7 @@ function renderRecipe(k){
   /* source */
   h+='<div class="src"><h3>source</h3><dl>';
   h+="<dt>book</dt><dd>"+esc(b.title)+"</dd>";
-  if(b.church)h+="<dt>church</dt><dd>"+esc(b.church)+"</dd>";
+  if(b.church)h+="<dt>"+(b.kind==="church"?"church":"made by")+"</dt><dd>"+esc(b.church)+"</dd>";if(b.kind&&b.kind!=="church")h+="<dt>kind</dt><dd>"+esc(b.kind)+"</dd>";
   h+="<dt>denomination</dt><dd>"+esc(b.denomAs||"not stated in the book or the catalog")+"</dd>";
   if(b.group)h+="<dt>compiled by</dt><dd>"+esc(b.group)+"</dd>";
   h+="<dt>place</dt><dd>"+esc(place(b))+"</dd><dt>year</dt><dd>"+b.year+"</dd>";
@@ -509,7 +510,7 @@ function copyText(t,btn){
 }
 function findingText(r){
   var b=B[r.b];
-  return "Finding for the church cookbook index\nRecipe: "+r.t+" ("+r.k+")\nPrinted as: "+r.by+(r.bp?", "+r.bp:"")+"\nBook: "+b.title+", "+place(b)+", "+b.year+"\nFull name: "+$("id-full").value.trim()+"\nSource: "+$("id-source").value.trim()+"\nFound by: "+$("id-by").value.trim();
+  return "Finding for the community cookbook index\nRecipe: "+r.t+" ("+r.k+")\nPrinted as: "+r.by+(r.bp?", "+r.bp:"")+"\nBook: "+b.title+", "+place(b)+", "+b.year+"\nFull name: "+$("id-full").value.trim()+"\nSource: "+$("id-source").value.trim()+"\nFound by: "+$("id-by").value.trim();
 }
 function saveCook(r){
   var full=$("id-full").value.trim(),source=$("id-source").value.trim(),by=$("id-by").value.trim(),msg=$("idMsg");
@@ -527,7 +528,7 @@ function renderBooks(){
   var full=BL.filter(function(b){return b.full}).length;
   $("booksLede").textContent=BL.length+" books from "+Object.keys(st).length+" states and territories, oldest first. "+full+" are indexed in full and the rest are sampled. tap a count to see that book's recipes.";
   $("panels").innerHTML=BL.map(function(b){
-    return '<div class="panel"><div class="label">'+b.year+" · "+esc(b.state)+(b.full?' · <span class="full">every recipe</span>':"")+'</div><div class="ti">'+esc(b.title)+'</div><div class="de">'+esc([b.church,b.group].filter(Boolean).join(". "))+(b.church||b.group?". ":"")+esc(b.city)+(b.denom!=="not stated"?". "+esc(b.denom):"")+"</div>"+(b.note?'<div class="de" style="font-size:14.5px;color:var(--faint)">'+esc(b.note)+"</div>":"")+'<div class="ln"><a href="#recipes" data-book="'+esc(b.id)+'">'+b.n+' recipes</a><a href="'+scan(b)+'" target="_blank" rel="noopener">scan</a></div></div>';
+    return '<div class="panel"><div class="label">'+b.year+" · "+esc(b.state)+(b.full?' · <span class="full">every recipe</span>':"")+'</div><div class="ti">'+esc(b.title)+'</div><div class="de">'+esc([b.church,b.group].filter(Boolean).join(". "))+(b.church||b.group?". ":"")+esc(b.city)+(b.kind!=="church"?". "+esc(b.kind):b.denom!=="not stated"?". "+esc(b.denom):"")+"</div>"+(b.note?'<div class="de" style="font-size:14.5px;color:var(--faint)">'+esc(b.note)+"</div>":"")+'<div class="ln"><a href="#recipes" data-book="'+esc(b.id)+'">'+b.n+' recipes</a><a href="'+scan(b)+'" target="_blank" rel="noopener">scan</a></div></div>';
   }).join("");
 }
 function renderPlaces(){
@@ -574,7 +575,7 @@ function renderTravels(){
   }
   var withOut=OUT.filter(function(f){return f.works.length}),early=OUT.filter(function(f){return f.early}),src={};
   early.forEach(function(f){var n=f.works[0].same?"an earlier edition of the same book":f.works[0].t.replace(/ \(.*$/,"").replace(/, (\d+ )?[A-Z][a-z]+ \d{4}$/,"");src[n]=(src[n]||0)+1});
-  $("travelsOut").textContent="so each of the "+OUT.length+" travelling recipes was then looked for in every scanned book, magazine and newspaper the Internet Archive can search. "+withOut.length+" turned up outside these books. "+early.length+" were in print before any church book here had them, most often in a commercial cookbook, a food company's booklet, or a magazine.";
+  $("travelsOut").textContent="so each of the "+OUT.length+" travelling recipes was then looked for in every scanned book, magazine and newspaper the Internet Archive can search. "+withOut.length+" turned up outside these books. "+early.length+" were in print before any book here had them, most often in a commercial cookbook, a food company's booklet, or a magazine.";
   $("srcHead").hidden=false;
   bars("tallySrc",Object.keys(src).map(function(k){return [k,src[k]]}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0])}).slice(0,9));
   $("travels").innerHTML=OUT.map(function(f){
@@ -652,10 +653,10 @@ function startDb(){
 /* ---------- about ---------- */
 function renderAbout(){
   var ys=BL.map(function(b){return b.year}),signed=R.filter(function(r){return r.by}).length,unclear=R.filter(function(r){return !r.by&&r.cf===UNCLEAR}).length;
-  $("aboutCounts").textContent=R.length+" recipes from "+BL.length+" church cookbooks, published between "+Math.min.apply(null,ys)+" and "+Math.max.apply(null,ys)+". "+signed+" carry a cook's name, "+(R.length-signed-unclear)+" were printed unsigned, and "+unclear+" have a name the scan could not read.";
+  $("aboutCounts").textContent=R.length+" recipes from "+BL.length+" community cookbooks, published between "+Math.min.apply(null,ys)+" and "+Math.max.apply(null,ys)+". "+signed+" carry a cook's name, "+(R.length-signed-unclear)+" were printed unsigned, and "+unclear+" have a name the scan could not read.";
   if(META.submitted)$("aboutCheck").textContent="a separate program then compared every recipe, word by word, with the scan text. of "+META.submitted+" recipes picked out, "+META.dropped+" failed and were thrown out, and "+META.duplicate+" were repeats. a cook's name was kept only if it sits next to the recipe in the scan. names the scan garbled were left off and marked as unclear.";
   if(META.check){var K=META.check,nf=function(n,w){return n+" "+w+(n===1?"":"s")};
-    $("aboutSecond").textContent="that program cannot see a misread the scan text already holds. so a second AI reader compared "+K.full+" recipes with their page pictures, word by word: all "+K.numerals+" whose scan text has numerals, all "+K.picture+" read from a picture, and "+K.random+" drawn at random. it found "+nf(K.amounts,"wrong amount")+(K.amounts_note?" ("+K.amounts_note+")":"")+", "+nf(K.names,"wrong or missing name")+" and "+nf(K.towns,"missing town")+", "+nf(K.titles,"wrong title")+" and "+nf(K.words,"wrong word")+". for the other "+K.rest+" it compared titles, names and towns only, and found "+K.rest_fixed+" to correct, "+K.hand+" of them names signed by hand that no machine text holds. all of these are corrected. a title in square brackets is not printed in the book. in those "+K.rest+" the recipe text itself has not been compared with the picture, and in "+K.slips+" places the typed text quietly mends a printer's slip (\"sngar\" for sugar).";
+    $("aboutSecond").textContent="that program cannot see a misread the scan text already holds. so a second AI reader compared "+K.full+" recipes with their page pictures, word by word: all "+K.numerals+" whose scan text has numerals, all "+K.picture+" read from a picture, and "+K.random+" drawn at random. it found "+nf(K.amounts,"wrong amount")+(K.amounts_note?" ("+K.amounts_note+")":"")+", "+nf(K.names,"wrong or missing name")+" and "+nf(K.towns,"missing town")+", "+nf(K.titles,"wrong title")+" and "+nf(K.words,"wrong word")+". for the other "+K.rest+" it compared titles, names and towns only, and found "+K.rest_fixed+" to correct, "+K.hand+" of them names signed by hand that no machine text holds. all of these are corrected. a title in square brackets is not printed in the book. in those "+K.rest+" the recipe text itself has not been compared with the picture, and in "+K.slips+" places the typed text quietly mends a printer's slip (\"sngar\" for sugar)."+(K.added?" the "+K.added+" recipes added from club and other group cookbooks in january 2027 were all compared in full: no wrong amount, "+K.added_fixed+" names, titles or marks corrected, and "+K.added_slips+" more printer's slips left mended.":"");
     $("aboutSecondLi").hidden=false}
   if(META.vision_baking)$("aboutVision").textContent="in the sampled books, recipes with garbled fractions were first passed over, which tilted the sample away from baking. two later passes added baking back: one from the books that print fractions in words, and one of "+META.vision_baking+" recipes read from the page pictures in the books whose machine text garbles fractions. "+(META.amounts_fixed||0)+" recipes with garbled amounts were corrected from the picture, and "+(META.amounts_unclear||0)+" still carry a warning.";
   var full=BL.filter(function(b){return b.full});
@@ -683,7 +684,7 @@ function start(saved){
   saved=saved||{};
   Promise.all([getJSON("books.json"),getJSON("recipes.json"),getJSON("traces.json",[]),getJSON("glossary.json",[]),getJSON("meta.json",{}),getJSON("outside.json",[])]).then(function(d){
     BL=d[0].sort(function(a,b){return a.year-b.year||a.title.localeCompare(b.title)});
-    BL.forEach(function(b){b.dec=Math.floor(b.year/10)*10+"s";b.denom=b.denom||"not stated";B[b.id]=b});
+    BL.forEach(function(b){b.dec=Math.floor(b.year/10)*10+"s";b.denom=b.denom||(b.kind&&b.kind!=="church"?"not a church":"not stated");b.kind=b.kind||"church";B[b.id]=b});
     R=d[1].filter(function(r){return B[r.b]});
     R.forEach(function(r){var b=B[r.b];KEY[r.k]=r;r.g=r.g||[];r.mix=parseInt(r.k.slice(0,6),16);r.h=[r.t,r.by,r.bp,r.c,r.s,r.ing.join(" "),r.x,b.title,b.church,b.group,b.city,b.state,b.denom,b.year].join(" ").toLowerCase()});
     TL=d[2];TL.forEach(function(t){(TR[t.k]=TR[t.k]||[]).push(t)});
@@ -699,7 +700,7 @@ function start(saved){
     if(saved.shown>40)state.shown=saved.shown;
     if(saved.draft&&typeof saved.draft==="object")state.draft=saved.draft;
     var ys=BL.map(function(b){return b.year}),full=BL.filter(function(b){return b.full}).length;
-    $("sub").textContent=R.length+" recipes from "+BL.length+" american church cookbooks, "+Math.min.apply(null,ys)+" to "+Math.max.apply(null,ys)+". "+full+" books indexed in full. each recipe is tied to the library scan it came from.";
+    $("sub").textContent=R.length+" recipes from "+BL.length+" american church and club cookbooks, "+Math.min.apply(null,ys)+" to "+Math.max.apply(null,ys)+". "+full+" books indexed in full. each recipe is tied to the library scan it came from.";
     render();renderBooks();renderPlaces();renderTravels();renderGlossary();renderChecks();renderAbout();route();startDb();
   }).catch(function(){
     $("countLine").textContent="the recipes did not load";
