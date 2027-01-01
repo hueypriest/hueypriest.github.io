@@ -218,16 +218,21 @@ h2{font-family:var(--display);font-weight:400;font-size:1.55rem;line-height:1.2;
 .tally .bar{height:11px;background:var(--red)}
 .tally .bar.blue{background:var(--blue)}.tally .bar.ochre{background:var(--ochre)}
 .tally .num{font-family:var(--label);font-weight:600;font-variant-numeric:tabular-nums;color:var(--faint)}
+ul.plain{list-style:none;margin:6px 0 0;padding:0}ul.plain li{padding:5px 0;border-top:1px dotted var(--rule)}
 .h3{font-family:var(--display);font-weight:400;font-size:1.25rem;margin:26px 0 6px}
 </style>
 <section id="v-travels" hidden>
   <h2>recipes that travel</h2>
   <p class="lede" id="travelsLede"></p>
   <p class="lede">shared words do not show who copied whom. both books may have taken the recipe from a third.</p>
+  <p class="lede" id="travelsOut"></p>
+  <h3 class="h3" id="srcHead" hidden>the third, where it was found</h3>
+  <div class="tally" id="tallySrc" style="max-width:62ch"></div>
   <h3 class="h3">which books share the most</h3>
   <div class="tally" id="tallyPairs" style="max-width:62ch"></div>
-  <h3 class="h3">every pair found</h3>
+  <h3 class="h3">every travelling recipe</h3>
   <ul class="rows" id="travels" style="margin-top:8px"></ul>
+  <p class="small" id="travelsNote" style="max-width:62ch"></p>
 </section>
 
 <style>
@@ -284,7 +289,8 @@ h2{font-family:var(--display);font-weight:400;font-size:1.55rem;line-height:1.2;
     <h3 class="h3">what is missing</h3>
     <ul>
       <li><i class="dia"></i><span>nothing after 1930. books published in the United States through 1930 are in the public domain, so the index stops there.</span></li>
-      <li><i class="dia blue"></i><span>no Catholic parish cookbook and no Black church cookbook from these years turned up as an open scan. both existed.</span></li>
+      <li><i class="dia blue"></i><span>no Catholic parish cookbook yet. none is on the Internet Archive, where every book here comes from. at least two are listed as scanned elsewhere and have not been read for this index: the Practical Cook Book of the St. Aloysius Church fair, Washington, 1887, at the Library of Congress, and the Badger Cook Book of the Married Ladies' Sodality of St. Patrick's, Green Bay, 1909, at HathiTrust.</span></li>
+      <li><i class="dia"></i><span>no Black church cookbook. a search of the Internet Archive, the Library of Congress guide and HathiTrust's cookbook lists found none from these years as an open scan. they existed. the nearest open book is the Federation Cook Book, recipes from the colored women of California, Pasadena, 1910, the work of women's clubs and not of a church.</span></li>
       <li><i class="dia ochre"></i><span>one book was read and left out: the Raleigh Recipe Book from Christ Church, Raleigh. it prints no date. the catalog says 1900, and its advertisements (a Checker Cab service among them) look later.</span></li>
     </ul>
     <h3 class="h3">the count, by type</h3>
@@ -332,7 +338,7 @@ footer p{color:var(--faint);font-size:15px;max-width:62ch;margin:16px 0 0}
 <script>
 (function(){
 "use strict";
-var R=[],B={},BL=[],KEY={},TR={},TL=[],G=[],GM={},META={},CH=[];
+var R=[],B={},BL=[],KEY={},TR={},TL=[],G=[],GM={},META={},CH=[],OUT=[],OUTK={};
 var state={q:"",f:{c:"",st:"",dec:"",den:"",b:"",cf:""},ing:[],g:"",sort:"mix",shown:40,draft:{}};
 var listScroll=0,current=[],openKey=null;
 var db=null,dbWrite=true,checks={},cooks={},localChecks={},pending={};
@@ -417,6 +423,16 @@ function render(){
   $("lucky").disabled=!n;
 }
 
+/* printings outside these books */
+function outLink(w){return "https://archive.org/details/"+encodeURIComponent(w.id)+(w.q?"?q="+encodeURIComponent('"'+w.q+'"'):"")}
+function outName(w){return w.same?esc(w.same):"<i>"+esc(w.t)+"</i>"+(/\d{4}/.test(w.t.replace(/\(.*\)/,"").slice(-5))||/printing/.test(w.t)?"":", "+w.y)}
+function outHTML(r,b){
+  var f=OUTK[r.k];if(!f||!f.works.length)return "";
+  var first=f.works[0],h="<p>"+(f.early?"it was in print before any church book here had it. ":"it was also printed outside these books. ")+"the earliest found: "+outName(first)+".</p>";
+  h+='<ul class="plain small">'+f.works.slice(0,6).map(function(w){return '<li><a href="'+outLink(w)+'" target="_blank" rel="noopener">'+outName(w)+"</a> · "+Math.round(w.sc*100)+"% the same words"+(w.n>1?" · "+w.n+" scans":"")+"</li>"}).join("")+"</ul>";
+  var rest=f.works.length-6+f.more;if(rest>0)h+='<p class="small">and '+rest+" more.</p>";
+  return h;
+}
 /* ---------- one recipe ---------- */
 function yearsApart(a,b){var d=b-a;return d===0?"the same year":(Math.abs(d)+(Math.abs(d)===1?" year ":" years ")+(d>0?"later":"earlier"))}
 function tracesFor(r){
@@ -451,7 +467,7 @@ function renderRecipe(k){
   var tr=tracesFor(r);
   if(tr.length){h+='<div class="blk"><h3>the same recipe elsewhere</h3>'+tr.map(function(o){
     return "<p>nearly the same words ("+Math.round(o.sc*100)+"%) in <i>"+esc(o.b.title)+"</i>, "+esc(o.b.city)+" "+o.b.year+", "+yearsApart(b.year,o.b.year)+". "+(o.rec?'<a href="#r-'+o.rec.k+'">read it here</a>':'<a href="'+scan(o.b,r.t)+'" target="_blank" rel="noopener">look for it in that scan</a>')+"</p>"+(o.ex?'<p class="small">that scan\'s text, uncorrected: '+esc(o.ex)+(o.ex.length>=420?" …":"")+"</p>":"");
-  }).join("")+'<p class="links"><a href="#travels">all recipes that travel</a></p></div>'}
+  }).join("")+outHTML(r,b)+'<p class="links"><a href="#travels">all recipes that travel</a></p></div>'}
   /* who was she */
   if(r.by&&r.cf!=="kin name (Aunt, Grandma)"){
     var same=R.filter(function(x){return x.b===r.b&&x.by===r.by}).length,pl=r.bp||place(b),sur=r.by.replace(/[.,]+$/,"").split(/\s+/).pop().replace(/[^A-Za-z'\-]/g,"");
@@ -549,10 +565,25 @@ function renderTravels(){
   });
   $("travelsLede").textContent=list.length+" times, a recipe here appears in nearly the same words in another of these books. each recipe in the index was compared with the full text of every other book.";
   bars("tallyPairs",Object.keys(bp).map(function(k){return [bp[k].f.city+" "+bp[k].f.year+" and "+bp[k].s.city+" "+bp[k].s.year,bp[k].n]}).sort(function(a,b){return b[1]-a[1]}).slice(0,8));
-  $("travels").innerHTML=list.length?list.map(function(p){
-    var b1=B[p.a.b],b2=p.ob,early=b1.year<=b2.year?b1:b2,late=early===b1?b2:b1;
-    return '<li><a class="row" href="#r-'+p.a.k+'"><span class="yr">'+early.year+'</span><span class="ti"><i class="dia'+tone(p.a.c)+'"></i><span>'+esc(p.a.t)+'</span></span><span class="de">'+esc(early.city)+" "+early.year+" and "+esc(late.city)+" "+late.year+' <em>· '+Math.round(p.sc*100)+"% the same words</em></span></a></li>";
-  }).join(""):'<li class="empty">no shared recipes were found.</li>';
+  if(!OUT.length){
+    $("travels").innerHTML=list.length?list.map(function(p){
+      var b1=B[p.a.b],b2=p.ob,early=b1.year<=b2.year?b1:b2,late=early===b1?b2:b1;
+      return '<li><a class="row" href="#r-'+p.a.k+'"><span class="yr">'+early.year+'</span><span class="ti"><i class="dia'+tone(p.a.c)+'"></i><span>'+esc(p.a.t)+'</span></span><span class="de">'+esc(early.city)+" "+early.year+" and "+esc(late.city)+" "+late.year+' <em>· '+Math.round(p.sc*100)+"% the same words</em></span></a></li>";
+    }).join(""):'<li class="empty">no shared recipes were found.</li>';
+    return;
+  }
+  var withOut=OUT.filter(function(f){return f.works.length}),early=OUT.filter(function(f){return f.early}),src={};
+  early.forEach(function(f){var n=f.works[0].same?"an earlier edition of the same book":f.works[0].t.replace(/ \(.*$/,"").replace(/, (\d+ )?[A-Z][a-z]+ \d{4}$/,"");src[n]=(src[n]||0)+1});
+  $("travelsOut").textContent="so each of the "+OUT.length+" travelling recipes was then looked for in every scanned book, magazine and newspaper the Internet Archive can search. "+withOut.length+" turned up outside these books. "+early.length+" were in print before any church book here had them, most often in a commercial cookbook, a food company's booklet, or a magazine.";
+  $("srcHead").hidden=false;
+  bars("tallySrc",Object.keys(src).map(function(k){return [k,src[k]]}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0])}).slice(0,9));
+  $("travels").innerHTML=OUT.map(function(f){
+    var a=KEY[f.rep];if(!a)return "";
+    var w=f.works[0],ours=f.ours.map(function(id){return B[id]?B[id].city+" "+B[id].year:""}).filter(Boolean).join(", ");
+    var tail=w?(f.early?"first found in ":"also in ")+(w.same||w.t.replace(/ \(.*$/,""))+(/\d{4}$/.test(w.t)||w.same?"":", "+w.y):"not found outside these books";
+    return '<li><a class="row" href="#r-'+a.k+'"><span class="yr">'+(f.early?w.y:f.first)+'</span><span class="ti"><i class="dia'+tone(a.c)+'"></i><span>'+esc(a.t)+'</span></span><span class="de">'+esc(ours)+' <em>· '+esc(tail)+"</em></span></a></li>";
+  }).join("");
+  $("travelsNote").textContent="how to read this: the year at the left is the earliest printing found. a source's date is the date on its scan's catalog record, corrected in a few places from the scan itself. the search matches machine-read text, so a printing whose scan reads badly, or that no library has scanned, will not be found. an earlier printing found is not proof of where a cook got her recipe.";
 }
 
 /* ---------- glossary ---------- */
@@ -650,7 +681,7 @@ function route(){
 function getJSON(u,fallback){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){if(fallback!==undefined)return fallback;throw e})}
 function start(saved){
   saved=saved||{};
-  Promise.all([getJSON("books.json"),getJSON("recipes.json"),getJSON("traces.json",[]),getJSON("glossary.json",[]),getJSON("meta.json",{})]).then(function(d){
+  Promise.all([getJSON("books.json"),getJSON("recipes.json"),getJSON("traces.json",[]),getJSON("glossary.json",[]),getJSON("meta.json",{}),getJSON("outside.json",[])]).then(function(d){
     BL=d[0].sort(function(a,b){return a.year-b.year||a.title.localeCompare(b.title)});
     BL.forEach(function(b){b.dec=Math.floor(b.year/10)*10+"s";b.denom=b.denom||"not stated";B[b.id]=b});
     R=d[1].filter(function(r){return B[r.b]});
@@ -658,6 +689,7 @@ function start(saved){
     TL=d[2];TL.forEach(function(t){(TR[t.k]=TR[t.k]||[]).push(t)});
     G=d[3];G.forEach(function(g){GM[g.id]=g});
     META=d[4]||{};
+    OUT=d[5]||[];OUT.forEach(function(f){f.ks.forEach(function(k){OUTK[k]=f})});
     CH=R.slice().sort(function(a,b){return a.k<b.k?-1:1}).slice(0,25);
     if(saved.f)FACETS.forEach(function(f){if(typeof saved.f[f[0]]==="string")state.f[f[0]]=saved.f[f[0]]});
     if(Array.isArray(saved.ing))state.ing=saved.ing.filter(function(t){return typeof t==="string"});
