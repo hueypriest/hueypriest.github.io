@@ -45,6 +45,7 @@ structured data as citations.
 | A link to something published elsewhere | add an entry to `content/elsewhere.json` |
 | Which outside pieces show on the home page | `"featured": true` in that file |
 | Contact method | `contact_email` in `content/site.json` (blank = LinkedIn) |
+| A stand-alone project page in the sitemap | add its folder and the date it last changed to `sections` in `content/site.json` |
 | Nav, footer, shared head tags | `templates/_header.html`, `_footer.html`, `_head.html` |
 | Colors, type, layout | `assets/site.css` |
 | Bio, newsletters section | `index.html` |
