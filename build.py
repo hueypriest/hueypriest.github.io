@@ -418,8 +418,17 @@ def page_date(filename):
     return d(m.group(1)) if m else latest_date
 
 
+# Stand-alone project pages (their own folder and index.html, not made by this build).
+# Listed by hand in content/site.json so each one is in the sitemap with a real date.
+sections = []
+for sec in SITE.get("sections", []):
+    path = "/" + sec["path"].strip("/") + "/"
+    if not (ROOT / path.strip("/") / "index.html").exists():
+        raise SystemExit(f"content/site.json lists {path} under sections, but {path.strip('/')}/index.html does not exist")
+    sections.append((path, d(sec["updated"])))
+
 urls = [("/", max(page_date("index.html"), latest_date)), ("/writing/", latest_date),
-        ("/about.html", page_date("about.html")), ("/now/", now[0]["date"])] + [(p["path"], p["updated"]) for p in posts]
+        ("/about.html", page_date("about.html")), ("/now/", now[0]["date"])] + sections + [(p["path"], p["updated"]) for p in posts]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{m.isoformat()}</lastmod></url>\n" for u, m in urls) +
